@@ -6,24 +6,32 @@ Laia y Enara son dos hermanas que tienen que superar juntas los "pequeños grand
 
 ## Estado del proyecto
 
-**Prototipo jugable (PEC 2).** El proyecto está en desarrollo.
+**Prototipo jugable (PEC 3).** El proyecto está en desarrollo.
 
 Incluye:
+- Tres niveles jugables (La mañana en casa, El colegio y La siesta), divididos en nueve subniveles.
 - Control de las dos hermanas y cambio entre ellas.
-- Laia: Salta más alto y puede empujar objetos.
-- Enara: Corre más rápido y puede rodar dando volteretas para pasar por huecos pequeños.
-- Menú de título, menú de pausa (continuar, reiniciar, salir) y escena de créditos.
-- Meta final: El nivel termina cuando las dos hermanas llegan juntas.
+- Laia: Salta más alto y puede agarrar las cajas para empujarlas o tirar de ellas.
+- Enara: Corre más rápido y puede hacerse bola para pasar por huecos pequeños.
+- Enemigos que patrullan, vuelan y saltan, con variantes en cada nivel.
+- Cajas, botones, cadenas, plataformas móviles, borradores, baba, pinchos y teletransportador.
+- Vidas con corazones, pociones y objetos que hay que recoger para abrir la salida.
+- Viñetas entre niveles, selección de niveles, menú de pausa y créditos.
+
+Pendiente: niveles 4 y 5, audio y opciones.
 
 ## Controles
 
-| Acción | Teclado |
-|---|---|
-| Moverse | A / D o flechas izquierda / derecha |
-| Saltar | Espacio, W o flecha arriba |
-| Hacerse bola (Enara) | S o flecha abajo |
-| Cambiar de hermana | Q |
-| Pausa | Esc |
+| Acción | Teclado / ratón | Hermana |
+|---|---|---|
+| Moverse | A / D o flechas izquierda / derecha | Ambas |
+| Saltar | Espacio, W o flecha arriba | Ambas |
+| Agarrar y arrastrar | E (junto a una caja) | Laia |
+| Hacerse bola | S o flecha abajo | Enara |
+| Cambiar de hermana | Q | Ambas |
+| Pausa | Esc | - |
+| Pasar viñeta | Enter, Espacio o clic izquierdo | - |
+| Saltar las viñetas | Esc | - |
 
 ## Cómo jugar
 
