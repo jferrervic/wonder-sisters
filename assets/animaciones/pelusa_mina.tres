@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://de0owsbscs8hr"]
+
+[ext_resource type="Texture2D" uid="uid://bj4ux15h58luq" path="res://assets/enemigos/centinela/pelusa_mina/andar_1.png" id="1_fns50"]
+[ext_resource type="Texture2D" uid="uid://bqsnbk571fg25" path="res://assets/enemigos/centinela/pelusa_mina/andar_2.png" id="2_ecoeg"]
+[ext_resource type="Texture2D" uid="uid://c4fp1w73y3nx3" path="res://assets/enemigos/centinela/pelusa_mina/andar_3.png" id="3_raji1"]
+[ext_resource type="Texture2D" uid="uid://csgmhhofrqrre" path="res://assets/enemigos/centinela/pelusa_mina/andar_4.png" id="4_5ufrv"]
+[ext_resource type="Texture2D" uid="uid://dki6jlv3qu52x" path="res://assets/enemigos/centinela/pelusa_mina/morir_1.png" id="5_rj6yy"]
+[ext_resource type="Texture2D" uid="uid://b2yfvxb5jflb2" path="res://assets/enemigos/centinela/pelusa_mina/morir_2.png" id="6_yrmpa"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fns50")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ecoeg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_raji1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5ufrv")
+}],
+"loop": 1,
+"name": &"andar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_rj6yy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yrmpa")
+}],
+"loop": 0,
+"name": &"morir",
+"speed": 6.0
+}]

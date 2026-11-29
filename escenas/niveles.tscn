@@ -122,7 +122,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 1.1
 "
 script = ExtResource("5_l21db")
-escena = "uid://ywyeh71lsddu"
+escena = "uid://cjaqqr167bs26"
 empezar_aqui = true
 
 [node name="BotonNiveles2" type="Button" parent="GridContainer" unique_id=2111653958]
@@ -141,7 +141,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 1.2	
 "
 script = ExtResource("5_l21db")
-escena = "uid://danreftcw5g0i"
+escena = "uid://dyx2iv0ynce3r"
 
 [node name="BotonNiveles3" type="Button" parent="GridContainer" unique_id=249772253]
 custom_minimum_size = Vector2(80, 28)
@@ -159,7 +159,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 1.3
 "
 script = ExtResource("5_l21db")
-escena = "uid://mtqcc6tro4tv"
+escena = "uid://bqm105rm63rxj"
 
 [node name="BotonNiveles4" type="Button" parent="GridContainer" unique_id=909118027]
 custom_minimum_size = Vector2(80, 28)
@@ -177,7 +177,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 2.1
 "
 script = ExtResource("5_l21db")
-escena = "uid://d22fl7n41cvay"
+escena = "uid://d3ol12c2k1njb"
 
 [node name="BotonNiveles5" type="Button" parent="GridContainer" unique_id=244998859]
 custom_minimum_size = Vector2(80, 28)
@@ -195,7 +195,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 2.2
 "
 script = ExtResource("5_l21db")
-escena = "uid://ci31a8tenncod"
+escena = "uid://b1rvpe8hihhgv"
 
 [node name="BotonNiveles6" type="Button" parent="GridContainer" unique_id=1851804715]
 custom_minimum_size = Vector2(80, 28)
@@ -213,7 +213,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 2.3
 "
 script = ExtResource("5_l21db")
-escena = "uid://uryvs0ohwxkk"
+escena = "uid://c0oaw8vvdfaqr"
 
 [node name="BotonNiveles7" type="Button" parent="GridContainer" unique_id=1772904379]
 custom_minimum_size = Vector2(80, 28)
@@ -231,7 +231,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 3.1
 "
 script = ExtResource("5_l21db")
-escena = "uid://vcwjcvdr5ha8"
+escena = "uid://d2qedjuvoo278"
 
 [node name="BotonNiveles8" type="Button" parent="GridContainer" unique_id=1310061366]
 custom_minimum_size = Vector2(80, 28)
@@ -249,7 +249,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 3.2
 "
 script = ExtResource("5_l21db")
-escena = "uid://dx5aapr7kn2nj"
+escena = "uid://b301wqtdkoje2"
 
 [node name="BotonNiveles9" type="Button" parent="GridContainer" unique_id=610869659]
 custom_minimum_size = Vector2(80, 28)
@@ -267,7 +267,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_62ehh")
 text = "NIVEL 3.3
 "
 script = ExtResource("5_l21db")
-escena = "uid://dg0lrqas2ex1m"
+escena = "uid://cw2d3gx12vjke"
 
 [node name="BotonNiveles10" type="Button" parent="GridContainer" unique_id=675064193]
 custom_minimum_size = Vector2(80, 28)

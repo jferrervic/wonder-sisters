@@ -5,28 +5,31 @@
 [ext_resource type="SpriteFrames" uid="uid://cyxkkwgon2jqb" path="res://assets/animaciones/enara_calle.tres" id="2_daj2g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
-size = Vector2(15, 39)
+size = Vector2(15, 36)
 
 [node name="enara" type="CharacterBody2D" unique_id=1882728851]
 collision_layer = 4
+floor_max_angle = 0.87266463
 script = ExtResource("1_daj2g")
 velocidad = 165.0
-salto = -260.0
+salto = -250.0
 color_flecha = Color(0.98039216, 0.46666667, 0.4117647, 1)
 puede_agacharse = true
+alto_bola = 23.75
 
 [node name="Sombra" type="Sprite2D" parent="." unique_id=682202323]
-position = Vector2(-0.3, 23.75)
+position = Vector2(-0.3, 26.75)
 scale = Vector2(0.24, 0.24)
 texture = ExtResource("2_0tr14")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1419724470]
+position = Vector2(0, 3)
 scale = Vector2(0.25, 0.25)
 sprite_frames = ExtResource("2_daj2g")
 animation = &"quieta"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933617674]
-position = Vector2(0, 3.5)
+position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_1d5kb")
 one_way_collision = true
 one_way_collision_margin = 4.0
@@ -37,3 +40,5 @@ limit_left = 0
 limit_top = 0
 limit_right = 1280
 limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0

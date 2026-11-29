@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dniskmrfdq6bx"]
+
+[ext_resource type="SpriteFrames" uid="uid://dy8cmqbwc1d45" path="res://assets/animaciones/teletransporte.tres" id="1_dletm"]
+[ext_resource type="Script" uid="uid://btf77ksn1tpkj" path="res://scripts/teletransporte.gd" id="1_s5k7h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(26, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l0e6o"]
+size = Vector2(48, 10)
+
+[node name="teletransporte" type="Area2D" unique_id=1410188989]
+collision_mask = 7
+script = ExtResource("1_s5k7h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1214837441]
+z_index = 2
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("1_dletm")
+animation = &"viajar"
+autoplay = "reposo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=649301836]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=928608245]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2113143853]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_l0e6o")

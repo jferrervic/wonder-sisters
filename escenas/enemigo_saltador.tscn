@@ -18,7 +18,7 @@ texture = ExtResource("2_hkv3r")
 position = Vector2(0, -12.8)
 scale = Vector2(0.2, 0.2)
 sprite_frames = ExtResource("3_hkv3r")
-animation = &"morir"
+animation = &"caer"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241481699]
 position = Vector2(0, -10)

@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dy8cmqbwc1d45"]
+
+[ext_resource type="Texture2D" uid="uid://cn00wbc3yclf6" path="res://assets/mecanicas/teletransporte/01_reposo.png" id="1_iegpp"]
+[ext_resource type="Texture2D" uid="uid://slxphyt5yoxf" path="res://assets/mecanicas/teletransporte/02_activacion.png" id="2_68d5o"]
+[ext_resource type="Texture2D" uid="uid://v43ygevqq7v5" path="res://assets/mecanicas/teletransporte/03_teletransporte.png" id="3_myncv"]
+[ext_resource type="Texture2D" uid="uid://d3q0xr48wefkq" path="res://assets/mecanicas/teletransporte/04_desvanecimiento.png" id="4_7eryx"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_iegpp")
+}],
+"loop": 1,
+"name": &"reposo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_68d5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_myncv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7eryx")
+}],
+"loop": 0,
+"name": &"viajar",
+"speed": 3.0
+}]

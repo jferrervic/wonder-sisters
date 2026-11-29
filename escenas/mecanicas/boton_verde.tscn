@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bi1e1xq0bhlfk"]
+
+[ext_resource type="Script" uid="uid://cef56e8js35s1" path="res://scripts/boton.gd" id="1_pwj4s"]
+[ext_resource type="Texture2D" uid="uid://kioknmjlpmoe" path="res://assets/mecanicas/verde_pulsado.png" id="2_7vrte"]
+[ext_resource type="Texture2D" uid="uid://3nkwh4wa4hcm" path="res://assets/mecanicas/verde_sin_pulsar.png" id="3_jef1o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(20, 8)
+
+[node name="boton" type="Area2D" unique_id=1026196771]
+collision_layer = 0
+collision_mask = 7
+script = ExtResource("1_pwj4s")
+dibujo_pulsado = ExtResource("2_7vrte")
+verde = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2062149436]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_jef1o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=516546320]
+shape = SubResource("RectangleShape2D_1d5kb")

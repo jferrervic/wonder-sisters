@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cnx0q6xrvf7o6"]
+
+[ext_resource type="Script" uid="uid://b8rq8uq70u686" path="res://scripts/coger.gd" id="1_hl7q1"]
+[ext_resource type="Texture2D" uid="uid://tvkyohch4pv8" path="res://assets/items/libro_azul.png" id="2_hl7q1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
+radius = 12.0
+
+[node name="libros" type="Area2D" unique_id=1481308472]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_hl7q1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2070663317]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hl7q1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719894406]
+shape = SubResource("CircleShape2D_1d5kb")

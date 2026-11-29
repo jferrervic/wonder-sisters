@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dnog1p3hqpfsi"]
+
+[ext_resource type="Texture2D" uid="uid://ciwdlqsosx6f7" path="res://assets/enemigos/volador/ave/morir_1.png" id="1_pobia"]
+[ext_resource type="Texture2D" uid="uid://enebfd81mccj" path="res://assets/enemigos/volador/ave/morir_2.png" id="2_op7bp"]
+[ext_resource type="Texture2D" uid="uid://cpdtm16bnsb5y" path="res://assets/enemigos/volador/ave/volar_1.png" id="3_nbx76"]
+[ext_resource type="Texture2D" uid="uid://bx1p7e6e45jg" path="res://assets/enemigos/volador/ave/volar_2.png" id="4_cd3qi"]
+[ext_resource type="Texture2D" uid="uid://c38bfrps1uhe6" path="res://assets/enemigos/volador/ave/volar_3.png" id="5_gdt3k"]
+[ext_resource type="Texture2D" uid="uid://dfbeiaxm651m2" path="res://assets/enemigos/volador/ave/volar_4.png" id="6_d8u13"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pobia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_op7bp")
+}],
+"loop": 0,
+"name": &"morir",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_nbx76")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cd3qi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gdt3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_d8u13")
+}],
+"loop": 1,
+"name": &"volar",
+"speed": 8.0
+}]

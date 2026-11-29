@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cjb2fvydp2xr7"]
+
+[ext_resource type="Script" uid="uid://c0xacvl87c0p5" path="res://scripts/enemigo_volador.gd" id="1_8e38s"]
+[ext_resource type="SpriteFrames" uid="uid://d24s4362hotrw" path="res://assets/animaciones/nubarron.tres" id="2_8e38s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(38, 25)
+
+[node name="EnemigoVolador" type="Area2D" unique_id=279937684]
+collision_mask = 6
+script = ExtResource("1_8e38s")
+velocidad = 25.0
+se_puede_pisar = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2019907348]
+scale = Vector2(0.35, 0.35)
+sprite_frames = ExtResource("2_8e38s")
+animation = &"volar"
+frame_progress = 0.854584
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241481699]
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var puede_agacharse := false
 @export var alto_bola := 28.0
 @export var ropa: SpriteFrames
+@export var altura_subsuelo := 0.0   # Mas abajo de esta y esta en el subsuelo (0 = nivel sin subsuelo).
 
 @onready var forma = $CollisionShape2D
 @onready var sprite = $AnimatedSprite2D
@@ -21,10 +22,13 @@ var tiempo_aterrizar := 0.0
 var tiempo_empujar := 0.0
 var lado_empujar := 0.0
 var empujando := false
+var caja_agarrada = null  # Se utiliza =, si ponemos : intenta adiviar el tipo dando error compilación. 
+var distancia_caja := 0.0   # A qué distancia estaba la caja al engancharse.
 var celebrando := false
 var sombra_x := 0.0
 var sitio_seguro := Vector2.ZERO
 var invencible := 0.0
+var en_baba := false   # La pone la baba a true al entrar y a false al salir.
 
 func _ready() -> void:
 	##LOGICA ROPA##
@@ -33,7 +37,7 @@ func _ready() -> void:
 		sprite.sprite_frames = ropa
 	alto_normal = forma.shape.size.y
 	y_normal = forma.position.y
-	# La x que tiene la sombra en el editor (mirando a la derecha)
+	# La x que tiene la sombra en el editor (mirando a la derecha) para las coletas. :D
 	sombra_x = $Sombra.position.x
 	# Al empezar, el sitio seguro es donde aparece.
 	sitio_seguro = position
@@ -58,8 +62,14 @@ func _physics_process(delta: float) -> void:
 
 	##LOGICA SITIO SEGURO##
 	# Cada vez que pisa suelo, se apunta. Si se cae, vuelve aquí.
+	# Encima de una plataforma que se mueve no se considera sitio seguro (cuando se caiga, la plataforma ya no estará ahí). (!!!)
 	if is_on_floor():
-		sitio_seguro = position
+		var en_plataforma := false
+		for i in get_slide_collision_count():
+			if get_slide_collision(i).get_collider() is AnimatableBody2D:
+				en_plataforma = true
+		if not en_plataforma:
+			sitio_seguro = position
 
 	##LOGICA ATERRIZAR## (!!!)
 	# Al tocar el suelo despues de una caida se agacha un momento
@@ -68,16 +78,29 @@ func _physics_process(delta: float) -> void:
 	en_el_aire = not is_on_floor()
 	tiempo_aterrizar -= delta
 
-	##LOGICA EMPUJAR CAJA##
-	for i in get_slide_collision_count():
-		var choque := get_slide_collision(i)
-		if puede_empujar and choque.get_collider() is RigidBody2D and absf(choque.get_normal().x) > 0.5:
-			choque.get_collider().apply_central_impulse(-choque.get_normal() * 25)
-			tiempo_empujar = 0.2
-			lado_empujar = signf(-choque.get_normal().x)
-	# Se sigue empujando 0,2 s despues del ultimo choque (si no salta entre andar y empujar)
-	tiempo_empujar -= delta
-	empujando = tiempo_empujar > 0 and signf(direccion) == lado_empujar
+	##LOGICA AGARRAR CAJA##
+	# Laia pulsa la E pegada a una caja y se engancha a ella.
+	# Enganchada, la caja va a donde vaya Laia (empujando o tirando).
+	# Se suelta pulsando otra vez la E o saltando.
+	if puede_empujar and activa and Input.is_action_just_pressed("Agarrar"):
+		if caja_agarrada != null:
+			caja_agarrada = null
+		else:
+			for lado in [-1, 1]:
+				var toca := KinematicCollision2D.new()
+				if test_move(global_transform, Vector2(lado * 10, 0), toca) and toca.get_collider() is RigidBody2D:
+					caja_agarrada = toca.get_collider()
+					distancia_caja = caja_agarrada.global_position.x - global_position.x
+	if caja_agarrada != null:
+		# Se suelta al saltar, al cambiar de hermana o si la caja se ha caído lejos. -> Arregla dinámica dejar caer cajas que me arrastraba o manejaba con telequinesis.
+		# Se suelta al saltar, al cambiar de hermana, si la caja se aleja o si se cae.
+		if not activa or Input.is_action_just_pressed("saltar") or absf(caja_agarrada.global_position.x - global_position.x) > 40 or caja_agarrada.linear_velocity.y > 50:
+			caja_agarrada = null
+		else:
+			# Va a la velocidad de Laia y si se ha separado un poco se corrige.
+			var hueco: float = global_position.x + distancia_caja - caja_agarrada.global_position.x
+			caja_agarrada.linear_velocity.x = direccion * velocidad + hueco * 10
+	empujando = caja_agarrada != null
 
 	##LOGICA AGACHARSE EN BOLA##
 	if puede_agacharse:
@@ -94,7 +117,7 @@ func _physics_process(delta: float) -> void:
 			forma.position.y = y_normal
 
 	##LOGICA ANIMACION##
-	if direccion != 0:
+	if direccion != 0 and caja_agarrada == null:
 		sprite.flip_h = direccion < 0
 		# Al mirar a la izquierda, la sombra pasa al otro lado
 		if sprite.flip_h:
@@ -119,10 +142,16 @@ func _physics_process(delta: float) -> void:
 		nueva = "empujar"
 	elif velocity.x != 0:
 		nueva = "andar"
-	# Solo se cambia cuando es otra. Si se llama a play() en cada fotograma,
-	# saltar y caer vuelven a su primer dibujo y parpadean.
+	# Solo se cambia cuando es otra. Si se llama a play() en cada fotograma, saltar y caer vuelven a su primer dibujo y parpadean.
 	if sprite.animation != nueva:
 		sprite.play(nueva)
+	# Enganchada a la caja pero parada -> se queda quieta en la postura de empujar.
+	if sprite.animation == "empujar":
+		if direccion == 0:
+			sprite.frame = 0
+			sprite.pause()
+		else:
+			sprite.play("empujar")
 	# La bola solo gira si Enara se mueve. Parada, se queda derecha (cabeza arriba).
 	if agachada:
 		if velocity.x == 0:
@@ -136,7 +165,7 @@ func _physics_process(delta: float) -> void:
 	$Sombra.visible = is_on_floor()
 
 	##LOGICA PARPADEO##
-	# Tras un golpe parpadea un rato. Mientras, no le hacen daño.
+	# Tras un golpe parpadea un rato. Mientras no le hacen daño.
 	invencible -= delta
 	if invencible > 0:
 		sprite.visible = int(invencible * 10) % 2 == 0
@@ -146,12 +175,32 @@ func _physics_process(delta: float) -> void:
 	##LOGICA CAMARA##
 	if activa:
 		$Camera2D.make_current()
+	# Arriba la camara se queda fija en la parte de arriba, abajo en el subsuelo.
+	if altura_subsuelo > 0:
+		if position.y > altura_subsuelo:
+			$Camera2D.limit_top = 240      # 600 - 360 de pantalla.
+			$Camera2D.limit_bottom = 600
+		else:
+			$Camera2D.limit_top = 0
+			$Camera2D.limit_bottom = 360
 
 	##LOGICA INDICADOR HERMANA EN USO## (!!!)
 	if activa:
 		modulate = Color(1, 1, 1)
 	else:
 		modulate = Color(0.6, 0.6, 0.6)
+	# La que se maneja se dibuja delante de la otra.
+	#z_index = 1 if activa else 0
+	# NOTA: Al arreglar que la hermana que se maneja pase siempre por delante, esta linea
+	# ponia el z_index en cada fotograma y borraba el -1 que pone la baba (la hermana ya no
+	# se veia dentro de la baba).
+	# ****!!!! -> Está mecanica ha generado bugs en otras cosas y animaciones que funcionaban bien por capas.
+	if en_baba:
+		z_index = -1   # Dentro de la baba va por detras, para que se vea metida.
+	elif activa:
+		z_index = 1    # La que se maneja, delante.
+	else:
+		z_index = 0
 	tiempo += delta
 	queue_redraw()
 
@@ -165,9 +214,20 @@ func herida() -> void:
 	get_parent().quitar_vida()
 
 ##LOGICA CAIDA AL VACIO##
-# Se ha caído. Vuelve al último suelo que pisó y pierde un corazón.
+## Se ha caído. Vuelve al último suelo que pisó y pierde un corazón.
+#func caida() -> void:
+	#position = sitio_seguro
+	#velocity = Vector2.ZERO
+	#invencible = 1.0
+	#get_parent().quitar_vida()
+
 func caida() -> void:
 	position = sitio_seguro
+	# Un poco hacia atrás, lejos del agujero y hacia donde no mira, para solucionar error de aparecer encima del agujero sobre un pixel de suelo.
+	if sprite.flip_h:
+		position.x += 20
+	else:
+		position.x -= 20
 	velocity = Vector2.ZERO
 	invencible = 1.0
 	get_parent().quitar_vida()

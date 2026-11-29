@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bf32qssfa1jlw"]
+
+[ext_resource type="SpriteFrames" uid="uid://ducrnkguj2txh" path="res://assets/animaciones/borrador.tres" id="1_adwk4"]
+[ext_resource type="Script" uid="uid://cf0s1x1fgyter" path="res://scripts/borrador.gd" id="1_sg26n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_em7hv"]
+size = Vector2(18, 6)
+
+[node name="Borrador" type="StaticBody2D" unique_id=86119742]
+script = ExtResource("1_sg26n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1133046271]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("1_adwk4")
+animation = &"reposo"
+autoplay = "reposo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1043394522]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="Rebote" type="Area2D" parent="." unique_id=1428591274]
+collision_layer = 0
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rebote" unique_id=16270627]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_em7hv")

@@ -11,7 +11,18 @@
 [ext_resource type="PackedScene" uid="uid://bkx3gm3e5pf11" path="res://escenas/pausa.tscn" id="6_u08k0"]
 [ext_resource type="SpriteFrames" uid="uid://cwj4ya48tcvv" path="res://assets/animaciones/laia_pijama.tres" id="7_kbl8v"]
 [ext_resource type="SpriteFrames" uid="uid://d1gaqxclmup4i" path="res://assets/animaciones/enara_pijama.tres" id="9_y575l"]
+[ext_resource type="PackedScene" uid="uid://febk7wv7rm4n" path="res://escenas/mecanicas/meta.tscn" id="12_kayme"]
 [ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="12_u08k0"]
+[ext_resource type="PackedScene" uid="uid://bi1e1xq0bhlfk" path="res://escenas/mecanicas/boton_verde.tscn" id="13_kvsml"]
+[ext_resource type="PackedScene" uid="uid://bf32qssfa1jlw" path="res://escenas/mecanicas/borrador.tscn" id="14_7585k"]
+[ext_resource type="SpriteFrames" uid="uid://b4xxsjs42b643" path="res://assets/animaciones/nube.tres" id="15_7585k"]
+[ext_resource type="PackedScene" uid="uid://ba0i7xahjppo6" path="res://escenas/enemigo_saltador_nubecita.tscn" id="16_rgstw"]
+[ext_resource type="PackedScene" uid="uid://c450rltda1fis" path="res://escenas/enemigo_ave.tscn" id="17_w1xq4"]
+[ext_resource type="PackedScene" uid="uid://d4cdie42840ym" path="res://escenas/mecanicas/caja.tscn" id="18_xvigl"]
+[ext_resource type="Texture2D" uid="uid://c24fof5thyelr" path="res://assets/mecanicas/caja_nube.png" id="19_g1iu7"]
+[ext_resource type="PackedScene" uid="uid://ck0oyj2ljlx48" path="res://escenas/enemigo_centinela.tscn" id="20_3rr5d"]
+[ext_resource type="SpriteFrames" uid="uid://csvorfa72f34n" path="res://assets/animaciones/pelusa_rosa.tres" id="21_7ypqv"]
+[ext_resource type="PackedScene" uid="uid://73h0e1fmrawe" path="res://escenas/mecanicas/pocion.tscn" id="22_7ypqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(1440, 20)
@@ -22,12 +33,13 @@ size = Vector2(10, 360)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sexnx"]
 size = Vector2(10, 360)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vyihi"]
-size = Vector2(80, 10)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_em7hv"]
+size = Vector2(2400, 600)
 
 [node name="Node2D" type="Node2D" unique_id=886577951]
 script = ExtResource("1_4a8ca")
-siguiente = "uid://dg0lrqas2ex1m"
+siguiente = "uid://cw2d3gx12vjke"
+caida_maxima = 120.0
 
 [node name="HUD" parent="." unique_id=1315079986 instance=ExtResource("2_u08k0")]
 
@@ -69,18 +81,36 @@ stretch_mode = 6
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=354047803]
 scale = Vector2(0.5, 0.5)
-tile_map_data = PackedByteArray("AAABAA4AAQAFAAcAAAACAA4AAQAFAAcAAAADAA4AAQAFAAcAAAAEAA4AAQAFAAcAAAAFAA4AAQAFAAcAAAAGAA4AAQAFAAcAAAAHAA4AAQAFAAcAAAAIAA4AAQAFAAcAAAAJAA4AAQAFAAcAAAAKAA4AAQAFAAcAAAALAA4AAQAFAAcAAAAMAA4AAQAFAAcAAAANAA4AAQAFAAcAAAAOAA4AAQAFAAcAAAAPAA4AAQAFAAcAAAAQAA4AAQAFAAcAAAARAA4AAQAFAAcAAAASAA4AAQAFAAcAAAATAA4AAQAFAAcAAAAUAA4AAQAFAAcAAAAVAA4AAQAFAAcAAAAWAA4AAQAFAAcAAAAXAA4AAQAFAAcAAAAYAA4AAQAFAAcAAAAZAA4AAQAFAAcAAAAaAA4AAQAFAAcAAAAbAA4AAQAFAAcAAAAcAA4AAQAFAAcAAAAdAA4AAQAFAAcAAAAeAA4AAQAFAAcAAAAfAA4AAQAFAAcAAAAgAA4AAQAFAAcAAAAhAA4AAQAFAAcAAAAiAA4AAQAFAAcAAAAjAA4AAQAFAAcAAAAkAA4AAQAFAAcAAAAlAA4AAQAFAAcAAAAmAA4AAQAFAAcAAAAnAA4AAQAFAAcAAAAoAA4AAQAFAAcAAAApAA4AAQAFAAcAAAAqAA4AAQAFAAcAAAArAA4AAQAFAAcAAAAsAA4AAQAFAAcAAAAtAA4AAQAFAAcAAAAuAA4AAQAFAAcAAAAvAA4AAQAFAAcAAAAwAA4AAQAFAAcAAAAxAA4AAQAFAAcAAAAyAA4AAQAFAAcAAAAzAA4AAQAFAAcAAAA0AA4AAQAFAAcAAAA1AA4AAQAFAAcAAAA2AA4AAQAFAAcAAAA3AA4AAQAFAAcAAAA4AA4AAQAFAAcAAAA5AA4AAQAFAAcAAAA6AA4AAQAFAAcAAAA7AA4AAQAFAAcAAAA8AA4AAQAFAAcAAAA9AA4AAQAFAAcAAAA+AA4AAQAFAAcAAAA/AA4AAQAFAAcAAABAAA4AAQAFAAcAAABBAA4AAQAFAAcAAABCAA4AAQAFAAcAAABDAA4AAQAFAAcAAABEAA4AAQAFAAcAAABFAA4AAQAFAAcAAAAAAA4AAQAFAAcAAAD//w4AAQAFAAcAAABGAA4AAQAFAAcAAABbAA4AAQAFAAcAAABaAA4AAQAFAAcAAABZAA4AAQAFAAcAAABYAA4AAQAFAAcAAABXAA4AAQAFAAcAAABWAA4AAQAFAAcAAABVAA4AAQAFAAcAAABUAA4AAQAFAAcAAABTAA4AAQAFAAcAAABSAA4AAQAFAAcAAABRAA4AAQAFAAcAAABQAA4AAQAFAAcAAABPAA4AAQAFAAcAAABOAA4AAQAFAAcAAABNAA4AAQAFAAcAAABMAA4AAQAFAAcAAABLAA4AAQAFAAcAAABKAA4AAQAFAAcAAABJAA4AAQAFAAcAAABIAA4AAQAFAAcAAABHAA4AAQAFAAcAAAAiAAwAAQAEAAcAAAAiAA0AAQAEAAgAAAAjAAwAAQAFAAcAAAAjAA0AAQAFAAgAAAAkAAwAAQAGAAcAAAAkAA0AAQAGAAgAAAAmAA0AAQAEAAgAAAAnAA0AAQAFAAgAAAAoAA0AAQAGAAgAAAAmAAwAAQAEAAgAAAAnAAwAAQAFAAgAAAAoAAwAAQAGAAgAAAAqAA0AAQAEAAgAAAArAA0AAQAFAAgAAAAsAA0AAQAGAAgAAAAqAAwAAQAEAAgAAAArAAwAAQAFAAgAAAAsAAwAAQAGAAgAAAAqAAsAAQAEAAgAAAArAAsAAQAFAAgAAAAsAAsAAQAGAAgAAAAmAAsAAQAEAAcAAAAnAAsAAQAFAAcAAAAoAAsAAQAGAAcAAAAqAAoAAQAEAAcAAAArAAoAAQAFAAcAAAAsAAoAAQAGAAcAAAA=")
+tile_map_data = PackedByteArray("AAABAA4AAQAFAAcAAAACAA4AAQAFAAcAAAADAA4AAQAFAAcAAAAEAA4AAQAFAAcAAAAFAA4AAQAFAAcAAAAGAA4AAQACAAwAAAAHAA4AAQAFAAgAAAAIAA4AAQAFAAgAAAAJAA4AAQAFAAgAAAAKAA4AAQAGAAgAAAALAA4AAQAFAAcAAAAMAA4AAQAFAAcAAAANAA4AAQAFAAcAAAAOAA4AAQAFAAcAAAAPAA4AAQAFAAcAAAAQAA4AAQAFAAcAAAARAA4AAQAFAAcAAAASAA4AAQAFAAcAAAATAA4AAQAFAAcAAAAUAA4AAQAFAAcAAAAVAA4AAQAFAAcAAAAWAA4AAQAFAAcAAAAXAA4AAQAFAAcAAAAYAA4AAQAFAAcAAAAZAA4AAQAFAAcAAAAaAA4AAQAFAAcAAAAbAA4AAQAFAAcAAAAcAA4AAQAFAAcAAAAdAA4AAQAFAAcAAAAeAA4AAQAFAAcAAAAfAA4AAQAFAAcAAAAgAA4AAQAFAAcAAAAhAA4AAQAFAAcAAAAiAA4AAQACAAwAAAAjAA4AAQAFAAgAAAAkAA4AAQAFAAgAAAAlAA4AAQAFAAgAAAAmAA4AAQAFAAgAAAAnAA4AAQAFAAgAAAAoAA4AAQAFAAgAAAApAA4AAQAFAAgAAAAqAA4AAQAFAAgAAAArAA4AAQAFAAgAAAAsAA4AAQADAAwAAAAtAA4AAQAFAAcAAAAuAA4AAQAFAAcAAAAvAA4AAQAFAAcAAAAwAA4AAQAFAAcAAAAxAA4AAQAFAAcAAAAyAA4AAQAFAAcAAAAzAA4AAQAFAAcAAAA0AA4AAQAFAAcAAAA1AA4AAQAFAAcAAAA2AA4AAQAFAAcAAAA3AA4AAQAFAAcAAAA4AA4AAQAFAAcAAAA5AA4AAQAFAAcAAAA6AA4AAQAFAAcAAAA7AA4AAQAFAAcAAAA8AA4AAQAFAAcAAAA9AA4AAQAFAAcAAAA+AA4AAQAFAAcAAAA/AA4AAQAFAAcAAABAAA4AAQAFAAcAAABBAA4AAQAFAAcAAABCAA4AAQAFAAcAAABDAA4AAQAFAAcAAABEAA4AAQAFAAcAAABFAA4AAQAFAAcAAAAAAA4AAQAFAAcAAAD//w4AAQAFAAcAAABGAA4AAQAFAAcAAABbAA4AAQAFAAcAAABaAA4AAQAFAAcAAABZAA4AAQAFAAcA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AAA1APb/BAABAAEAAAA1APf/BAABAAEAAAA1APj/BAABAAEAAAA1APn/BAABAAEAAAA1APr/BAABAAEAAAA1APv/BAABAAEAAAA1APz/BAABAAEAAAA1AP3/BAABAAEAAAA1AP7/BAABAAEAAAA1AP//BAADAAIAAAA2APb/BAACAAEAAAA2APf/BAACAAEAAAA2APj/BAACAAEAAAA2APn/BAACAAEAAAA2APr/BAACAAEAAAA2APv/BAACAAEAAAA2APz/BAACAAEAAAA2AP3/BAACAAEAAAA2AP7/BAACAAEAAAA2AP//BAADAAEAAAA2AAAABAADAAIAAAAvAAQABAAHAAEAAAAvAAUABAAHAAEAAAAvAAYABAAHAAIAAAAvAAcABAAHAAMAAAAvAAgABAABAAIAAAAwAAQABAACAAEAAAAwAAUABAACAAEAAAAwAAYABAACAAEAAAAwAAcABAACAAEAAAAwAAgABAACAAIAAAAuAAgABAABAAIAAAAtAAgABAABAAIAAAAsAAgABAABAAIAAAArAAgABAABAAIAAAArAAcABAABAAAAAAAsAAcABAABAAAAAAAtAAcABAABAAAAAAAuAAcABAABAAAAAAAiAAIABAAAAAAAAAAiAAMABAAAAAEAAAAjAAIABAABAAAAAAAjAAMABAAEAAAAAAAkAAIABAABAAAAAAAlAAIABAABAAAAAAAmAAIABAABAAAAAAAnAAIABAABAAAAAAAoAAIABAABAAAAAAApAAIABAABAAAAAAAqAAIABAABAAAAAAArAAIABAABAAAAAAAsAAIABAABAAAAAAAtAAIABAACAAAAAAAvAAIABAAAAAAAAAAvAAMABAAHAAEAAAAwAAIABAACAAAAAAAwAAMABAACAAEAAAAkAAMABAAFAAAAAAAlAAMABAAFAAAAAAAmAAMABAAFAAAAAAAnAAMABAAFAAAAAAAoAAMABAAFAAAAAAApAAMABAAFAAAAAAAqAAMABAAFAAAAAAArAAMABAAFAAAAAAAsAAMABAAFAAAAAAAtAAMABAACAAIAAAA=")
 tile_set = ExtResource("5_6i1yv")
 
+[node name="cadena" type="TileMapLayer" parent="." unique_id=92081837]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAdAAEABAABAAQAAAAdAAIABAABAAQAAAAdAAMABAABAAQAAAAdAAQABAABAAQAAAAdAAUABAABAAQAAAAdAAYABAABAAQAAAAdAAcABAABAAQAAAAdAAgABAABAAQAAAAdAAkABAABAAQAAAAdAAoABAABAAQAAAAdAAsABAABAAQAAAAdAAwABAABAAQAAAAdAA0ABAACAAQAAAAdAAAABAACAAQAAAA1AAAABAACAAQAAAA1AAEABAABAAQAAAA1AAIABAABAAQAAAA1AAMABAABAAQAAAA1AAQABAABAAQAAAA1AAUABAABAAQAAAA1AAYABAABAAQAAAA1AAcABAABAAQAAAA1AAgABAABAAQAAAA1AAkABAABAAQAAAA1AAoABAABAAQAAAA1AAsABAABAAQAAAA1AAwABAABAAQAAAA1AA0ABAABAAQAAAA=")
+tile_set = ExtResource("5_6i1yv")
+
+[node name="Meta" parent="." unique_id=601953547 instance=ExtResource("12_kayme")]
+position = Vector2(1392, 337)
+
+[node name="boton" parent="." unique_id=1026196771 node_paths=PackedStringArray("cadenas") instance=ExtResource("13_kvsml")]
+position = Vector2(229, 47)
+cadenas = NodePath("../cadena")
+subida = 400.0
+
+[node name="boton2" parent="." unique_id=1408723727 node_paths=PackedStringArray("cadenas") instance=ExtResource("13_kvsml")]
+position = Vector2(995, 283)
+cadenas = NodePath("../cadena")
+subida = 500.0
+
 [node name="laia" parent="." unique_id=1882728851 instance=ExtResource("4_kbl8v")]
-position = Vector2(100, 311)
+position = Vector2(41, 311)
 ropa = ExtResource("7_kbl8v")
 
 [node name="Camera2D" parent="laia" index="3" unique_id=512137502]
 limit_right = 1440
 
 [node name="enara" parent="." unique_id=1322479456 instance=ExtResource("5_y575l")]
-position = Vector2(160, 311)
+position = Vector2(101, 311)
 ropa = ExtResource("9_y575l")
 
 [node name="Camera2D" parent="enara" index="3" unique_id=1765175028]
@@ -114,20 +144,6 @@ position = Vector2(1445, 180)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDer" unique_id=894658416]
 shape = SubResource("RectangleShape2D_sexnx")
 
-[node name="Meta" type="Area2D" parent="." unique_id=2071823964]
-position = Vector2(1393, 330)
-collision_mask = 7
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Meta" unique_id=1375312002]
-shape = SubResource("RectangleShape2D_vyihi")
-
-[node name="ColorRect" type="ColorRect" parent="Meta" unique_id=258011573]
-offset_left = -40.0
-offset_top = -5.0
-offset_right = 40.0
-offset_bottom = 5.0
-color = Color(1, 1, 1, 0.2509804)
-
 [node name="Completado" type="CanvasLayer" parent="." unique_id=462406318]
 visible = false
 
@@ -152,5 +168,155 @@ theme_override_font_sizes/font_size = 38
 text = "¡NIVEL COMPLETADO!"
 horizontal_alignment = 1
 
+[node name="GravedadNubes" type="Area2D" parent="." unique_id=393347360]
+visible = false
+collision_mask = 7
+gravity_space_override = 3
+gravity = 500.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravedadNubes" unique_id=900333885]
+position = Vector2(1200, 180)
+shape = SubResource("RectangleShape2D_em7hv")
+
+[node name="Borrador" parent="." unique_id=86119742 instance=ExtResource("14_7585k")]
+position = Vector2(310, 278)
+
+[node name="AnimatedSprite2D" parent="Borrador" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador6" parent="." unique_id=1091243030 instance=ExtResource("14_7585k")]
+position = Vector2(924, 249)
+
+[node name="AnimatedSprite2D" parent="Borrador6" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador7" parent="." unique_id=615692925 instance=ExtResource("14_7585k")]
+position = Vector2(1115, 148)
+
+[node name="AnimatedSprite2D" parent="Borrador7" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador2" parent="." unique_id=1299593904 instance=ExtResource("14_7585k")]
+position = Vector2(325, 141)
+
+[node name="AnimatedSprite2D" parent="Borrador2" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador3" parent="." unique_id=1240353490 instance=ExtResource("14_7585k")]
+position = Vector2(89, 177)
+
+[node name="AnimatedSprite2D" parent="Borrador3" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador4" parent="." unique_id=1343092852 instance=ExtResource("14_7585k")]
+position = Vector2(674, 133)
+
+[node name="AnimatedSprite2D" parent="Borrador4" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador5" parent="." unique_id=406675264 instance=ExtResource("14_7585k")]
+position = Vector2(488, 190)
+
+[node name="AnimatedSprite2D" parent="Borrador5" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador8" parent="." unique_id=352866939 instance=ExtResource("14_7585k")]
+position = Vector2(741, 245)
+
+[node name="AnimatedSprite2D" parent="Borrador8" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="Borrador9" parent="." unique_id=2064955237 instance=ExtResource("14_7585k")]
+position = Vector2(785, 138)
+
+[node name="AnimatedSprite2D" parent="Borrador9" index="0" unique_id=1133046271]
+sprite_frames = ExtResource("15_7585k")
+
+[node name="EnemigoSaltador" parent="." unique_id=279937684 instance=ExtResource("16_rgstw")]
+position = Vector2(395, 196)
+
+[node name="EnemigoSaltador2" parent="." unique_id=1145238707 instance=ExtResource("16_rgstw")]
+position = Vector2(551, 149)
+
+[node name="EnemigoSaltador3" parent="." unique_id=523261659 instance=ExtResource("16_rgstw")]
+position = Vector2(620, 149)
+
+[node name="EnemigoVolador" parent="." unique_id=1145542377 instance=ExtResource("17_w1xq4")]
+position = Vector2(198, 192)
+onda = 10.0
+
+[node name="EnemigoVolador2" parent="." unique_id=1862666223 instance=ExtResource("17_w1xq4")]
+position = Vector2(424, 82)
+onda = 10.0
+
+[node name="EnemigoVolador3" parent="." unique_id=466630761 instance=ExtResource("17_w1xq4")]
+position = Vector2(457, 293)
+onda = 10.0
+
+[node name="EnemigoVolador4" parent="." unique_id=197767255 instance=ExtResource("17_w1xq4")]
+position = Vector2(39, 111)
+onda = 10.0
+
+[node name="EnemigoVolador5" parent="." unique_id=2044363040 instance=ExtResource("17_w1xq4")]
+position = Vector2(1150, 288)
+onda = 10.0
+
+[node name="Caja" parent="." unique_id=423906099 instance=ExtResource("18_xvigl")]
+position = Vector2(1026, 158)
+
+[node name="Sprite2D" parent="Caja" index="0" unique_id=242188329]
+texture = ExtResource("19_g1iu7")
+
+[node name="EnemigoCentinela" parent="." unique_id=1457423996 instance=ExtResource("20_3rr5d")]
+position = Vector2(350, 337)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("21_7ypqv")
+
+[node name="EnemigoCentinela4" parent="." unique_id=276673808 instance=ExtResource("20_3rr5d")]
+position = Vector2(851, 52)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela4" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("21_7ypqv")
+
+[node name="EnemigoCentinela5" parent="." unique_id=1847882710 instance=ExtResource("20_3rr5d")]
+position = Vector2(954, 51)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela5" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("21_7ypqv")
+
+[node name="EnemigoCentinela2" parent="." unique_id=1582604110 instance=ExtResource("20_3rr5d")]
+position = Vector2(410, 337)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela2" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("21_7ypqv")
+
+[node name="EnemigoCentinela3" parent="." unique_id=1248715310 instance=ExtResource("20_3rr5d")]
+position = Vector2(470, 337)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela3" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("21_7ypqv")
+
+[node name="pocion" parent="." unique_id=494405804 instance=ExtResource("22_7ypqv")]
+position = Vector2(587, 129)
+
+[node name="pocion2" parent="." unique_id=897457541 instance=ExtResource("22_7ypqv")]
+position = Vector2(886, 154)
+
 [editable path="laia"]
 [editable path="enara"]
+[editable path="Borrador"]
+[editable path="Borrador6"]
+[editable path="Borrador7"]
+[editable path="Borrador2"]
+[editable path="Borrador3"]
+[editable path="Borrador4"]
+[editable path="Borrador5"]
+[editable path="Borrador8"]
+[editable path="Borrador9"]
+[editable path="Caja"]
+[editable path="EnemigoCentinela"]
+[editable path="EnemigoCentinela4"]
+[editable path="EnemigoCentinela5"]
+[editable path="EnemigoCentinela2"]
+[editable path="EnemigoCentinela3"]

@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://csvorfa72f34n"]
+
+[ext_resource type="Texture2D" uid="uid://dna13l0we3x1t" path="res://assets/enemigos/centinela/pelusa_nube/andar_1.png" id="1_sqwd4"]
+[ext_resource type="Texture2D" uid="uid://cwsuxbkt0xgeg" path="res://assets/enemigos/centinela/pelusa_nube/andar_2.png" id="2_wya5q"]
+[ext_resource type="Texture2D" uid="uid://qltjn0fyytc8" path="res://assets/enemigos/centinela/pelusa_nube/andar_3.png" id="3_wp4ap"]
+[ext_resource type="Texture2D" uid="uid://co77hnow8pylu" path="res://assets/enemigos/centinela/pelusa_nube/andar_4.png" id="4_mdh8v"]
+[ext_resource type="Texture2D" uid="uid://cud203ojdf5cj" path="res://assets/enemigos/centinela/pelusa_nube/morir_1.png" id="5_eabei"]
+[ext_resource type="Texture2D" uid="uid://bbtv3oevcqm1x" path="res://assets/enemigos/centinela/pelusa_nube/morir_2.png" id="6_gg04n"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sqwd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wya5q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wp4ap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mdh8v")
+}],
+"loop": 1,
+"name": &"andar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_eabei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gg04n")
+}],
+"loop": 0,
+"name": &"morir",
+"speed": 6.0
+}]

@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var salto := -220.0   # Fuerza del salto. Más negativo, más alto.
+@export var salto := -220.0   # Fuerza del salto. Más negativo  más alto.
 @export var espera := 1.5     # Segundos quieto entre salto y salto.
 @export var gravedad := 600.0
 
@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 	if muerto:
 		return
 	##LOGICA SALTAR##
-	# En el aire cae con gravedad hasta tocar el suelo.
+	# En el aire cae con gravedad hasta tocar el suelo
 	if en_el_aire:
 		velocidad_y += gravedad * delta
 		position.y += velocidad_y * delta
@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 			position.y = suelo_y
 			en_el_aire = false
 			tiempo = espera
-	# En el suelo espera y luego salta.
+	# En el suelo espera y luego salta
 	else:
 		tiempo -= delta
 		if tiempo <= 0:
@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 			en_el_aire = true
 
 	##LOGICA ANIMACION##
-	# Un dibujo para cada momento del salto.
+	# Un dibujo para cada momento del salto
 	var nueva := "reposo"
 	if en_el_aire:
 		if velocidad_y < 0:
@@ -57,7 +57,15 @@ func _on_body_entered(body: Node2D) -> void:
 	if muerto or not body is CharacterBody2D:
 		return
 	# Si le cae encima, lo aplasta y rebota.
-	if body.velocity.y > 0 and body.position.y < position.y - 30:
+	#if body.velocity.y > 0 and body.position.y < position.y - 30:
+		#body.velocity.y = -200
+		#morir()
+	## Si no, daño.
+	#else:
+		#body.herida()
+
+	# Si cae y esta por encima del bicho lo mata, con lo de -30 a veces fallaba.
+	if body.velocity.y > 0 and body.global_position.y < global_position.y:
 		body.velocity.y = -200
 		morir()
 	# Si no, daño.

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cwvgmx0yl5qdb"]
+
+[ext_resource type="Script" uid="uid://b8rq8uq70u686" path="res://scripts/coger.gd" id="1_i3kqw"]
+[ext_resource type="Texture2D" uid="uid://ogs442crgqcg" path="res://assets/items/estrella.png" id="2_i3kqw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
+radius = 12.0
+
+[node name="libros" type="Area2D" unique_id=1481308472]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_i3kqw")
+dibujo = ExtResource("2_i3kqw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2070663317]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_i3kqw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719894406]
+shape = SubResource("CircleShape2D_1d5kb")

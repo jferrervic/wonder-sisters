@@ -4,13 +4,92 @@
 [ext_resource type="PackedScene" uid="uid://dg0q8xdvolrdg" path="res://escenas/hud.tscn" id="2_tmcbi"]
 [ext_resource type="Texture2D" uid="uid://crhfj5o73re1n" path="res://assets/fondos/nivel2/2_2_interior_colegio/1 aulas.png" id="2_v8g70"]
 [ext_resource type="Texture2D" uid="uid://cb4cbar7hyr0g" path="res://assets/fondos/nivel2/2_2_interior_colegio/2 pasillo.png" id="3_g67l6"]
+[ext_resource type="Texture2D" uid="uid://dd6s1u8tmvt8u" path="res://assets/items/libros_juntos.png" id="3_scrsg"]
 [ext_resource type="PackedScene" uid="uid://dlm4wrtii4xe1" path="res://escenas/laia.tscn" id="4_43mbd"]
 [ext_resource type="TileSet" uid="uid://bhyw26gnrdko" path="res://assets/tilesets/tileset.tres" id="4_g67l6"]
 [ext_resource type="PackedScene" uid="uid://de1fnqgpo8ygy" path="res://escenas/enara.tscn" id="5_tmcbi"]
 [ext_resource type="PackedScene" uid="uid://bkx3gm3e5pf11" path="res://escenas/pausa.tscn" id="6_pw5o5"]
-[ext_resource type="PackedScene" uid="uid://dm0cxqoxpscql" path="res://escenas/enemigo_volador.tscn" id="9_cahvu"]
+[ext_resource type="PackedScene" uid="uid://febk7wv7rm4n" path="res://escenas/mecanicas/meta.tscn" id="8_bqeop"]
 [ext_resource type="PackedScene" uid="uid://bb8m8xv7sm4bg" path="res://escenas/enemigo_avion.tscn" id="9_occtb"]
+[ext_resource type="PackedScene" uid="uid://cnx0q6xrvf7o6" path="res://escenas/mecanicas/libros.tscn" id="11_cahvu"]
 [ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="11_tmcbi"]
+[ext_resource type="Texture2D" uid="uid://bxqmgd6ro644d" path="res://assets/items/libro_morado.png" id="12_scrsg"]
+[ext_resource type="Texture2D" uid="uid://bs2y787xnauxb" path="res://assets/items/libro_rojo.png" id="13_226jh"]
+[ext_resource type="Texture2D" uid="uid://cvb0cgi7ue12q" path="res://assets/items/libro_verde.png" id="14_qaxts"]
+[ext_resource type="Texture2D" uid="uid://l2imj5kpymfw" path="res://assets/items/libro_amarillo.png" id="15_ohrmw"]
+[ext_resource type="Texture2D" uid="uid://bxnovkrx0qja" path="res://assets/mecanicas/plataforma_lapiz.png" id="17_226jh"]
+[ext_resource type="PackedScene" uid="uid://bf32qssfa1jlw" path="res://escenas/mecanicas/borrador.tscn" id="18_qaxts"]
+[ext_resource type="PackedScene" uid="uid://duns4aqaksm6s" path="res://escenas/enemigo_saltador.tscn" id="19_ohrmw"]
+[ext_resource type="SpriteFrames" uid="uid://cwhw4nf5wdbl3" path="res://assets/animaciones/balon.tres" id="20_xhmnk"]
+[ext_resource type="PackedScene" uid="uid://ck0oyj2ljlx48" path="res://escenas/enemigo_centinela.tscn" id="22_ywpdr"]
+[ext_resource type="SpriteFrames" uid="uid://ceusstyxhky55" path="res://assets/animaciones/pelusa_estudiante.tres" id="23_1gxtf"]
+
+[sub_resource type="Gradient" id="Gradient_grvqi"]
+offsets = PackedFloat32Array(0, 0.0021008404, 0.5252101, 0.9978992)
+colors = PackedColorArray(0, 0, 0, 0.7176471, 0, 0, 0, 0.29901874, 0, 0, 0, 0.8821053, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_scrsg"]
+gradient = SubResource("Gradient_grvqi")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_em7hv"]
+size = Vector2(72, 9)
+
+[sub_resource type="Animation" id="Animation_qaxts"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(902, 343)]
+}
+
+[sub_resource type="Animation" id="Animation_ohrmw"]
+resource_name = "mover"
+length = 4.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 2, 2.5, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(902, 343), Vector2(1090, 343), Vector2(1052.8948, 343), Vector2(902, 343)]
+}
+
+[sub_resource type="Animation" id="Animation_226jh"]
+resource_name = "subir"
+length = 4.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 2.5, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1461, 320), Vector2(1461, 126), Vector2(1461, 126), Vector2(1461, 320)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xhmnk"]
+_data = {
+&"RESET": SubResource("Animation_qaxts"),
+&"mover": SubResource("Animation_ohrmw"),
+&"subir": SubResource("Animation_226jh")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(2172, 20)
@@ -21,14 +100,22 @@ size = Vector2(10, 360)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sexnx"]
 size = Vector2(10, 360)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vyihi"]
-size = Vector2(80, 10)
-
 [node name="Node2D" type="Node2D" unique_id=886577951]
 script = ExtResource("1_v8g70")
-siguiente = "uid://uryvs0ohwxkk"
+siguiente = "uid://c0oaw8vvdfaqr"
+
+[node name="agujero" type="TextureRect" parent="." unique_id=2067962967]
+offset_left = 860.0
+offset_top = 337.0
+offset_right = 1133.0
+offset_bottom = 447.0
+texture = SubResource("GradientTexture2D_scrsg")
+expand_mode = 1
 
 [node name="HUD" parent="." unique_id=1315079986 instance=ExtResource("2_tmcbi")]
+
+[node name="iconoItems" parent="HUD" index="8" unique_id=924276374]
+texture = ExtResource("3_scrsg")
 
 [node name="Fondos" type="Node2D" parent="." unique_id=862806088]
 
@@ -52,8 +139,46 @@ stretch_mode = 6
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1205178796]
 scale = Vector2(0.5, 0.5)
-tile_map_data = PackedByteArray("AAABAA4AAAAJAAgAAAACAA4AAAAJAAgAAAADAA4AAAAJAAgAAAAEAA4AAAAJAAgAAAAFAA4AAAAJAAgAAAAGAA4AAAAJAAgAAAAHAA4AAAAJAAgAAAAIAA4AAAAJAAgAAAAJAA4AAAAJAAgAAAAKAA4AAAAJAAgAAAALAA4AAAAJAAgAAAAMAA4AAAAJAAgAAAANAA4AAAAJAAgAAAAOAA4AAAAJAAgAAAAPAA4AAAAJAAgAAAAQAA4AAAAJAAgAAAARAA4AAAAJAAgAAAASAA4AAAAJAAgAAAATAA4AAAAJAAgAAAAUAA4AAAAJAAgAAAAVAA4AAAAJAAgAAAAWAA4AAAAJAAgAAAAXAA4AAAAJAAgAAAAYAA4AAAAJAAgAAAAZAA4AAAAJAAgAAAAaAA4AAAAJAAgAAAAbAA4AAAAJAAgAAAAcAA4AAAAJAAgAAAAdAA4AAAAJAAgAAAAeAA4AAAAJAAgAAAAfAA4AAAAJAAgAAAAgAA4AAAAJAAgAAAAhAA4AAAAJAAgAAAAiAA4AAAAJAAgAAAAjAA4AAAAJAAgAAAAkAA4AAAAJAAgAAAAlAA4AAAAJAAgAAAAmAA4AAAAJAAgAAAAnAA4AAAAJAAgAAAAoAA4AAAAJAAgAAAApAA4AAAAJAAgAAAAqAA4AAAAJAAgAAAArAA4AAAAJAAgAAAAsAA4AAAAJAAgAAAAtAA4AAAAJAAgAAAAuAA4AAAAJAAgAAAAvAA4AAAAJAAgAAAAwAA4AAAAJAAgAAAAxAA4AAAAJAAgAAAAyAA4AAAAJAAgAAAAzAA4AAAAJAAgAAAA0AA4AAAAJAAgAAAA1AA4AAAAJAAgAAAA2AA4AAAAJAAgAAAA3AA4AAAAJAAgAAAA4AA4AAAAJAAgAAAA5AA4AAAAJAAgAAAA6AA4AAAAJAAgAAAA7AA4AAAAJAAgAAAA8AA4AAAAJAAgAAAA9AA4AAAAJAAgAAAA+AA4AAAAJAAgAAAA/AA4AAAAJAAgAAABAAA4AAAAJAAgAAABBAA4AAAAJAAgAAABCAA4AAAAJAAgAAABDAA4AAAAJAAgAAABEAA4AAAAJAAgAAABFAA4AAAAJAAgAAAAAAA4AAAAJAAgAAAD//w4AAAAJAAgAAABGAA4AAAAJAAgAAABHAA4AAAAJAAgAAABIAA4AAAAJAAgAAABJAA4AAAAJAAgAAABKAA4AAAAJAAgAAABLAA4AAAAJAAgAAABMAA4AAAAJAAgAAABNAA4AAAAJAAgAAABOAA4AAAAJAAgAAABPAA4AAAAJAAgAAABQAA4AAAAJAAgAAABRAA4AAAAJAAgAAABSAA4AAAAJAAgAAABTAA4AAAAJAAgAAABUAA4AAAAJAAgAAABVAA4AAAAJAAgAAABWAA4AAAAJAAgAAABXAA4AAAAJAAgAAABYAA4AAAAJAAgAAABZAA4AAAAJAAgAAABaAA4AAAAJAAgAAABbAA4AAAAJAAgAAABcAA4AAAAJAAgAAAD+/w4AAAAJAAgAAAA=")
+tile_map_data = PackedByteArray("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")
 tile_set = ExtResource("4_g67l6")
+
+[node name="Plataforma" type="AnimatableBody2D" parent="." unique_id=195645776]
+position = Vector2(902, 343)
+collision_mask = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="Plataforma" unique_id=769280825]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_226jh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma" unique_id=1463296724]
+shape = SubResource("RectangleShape2D_em7hv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Plataforma" unique_id=302177200]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_xhmnk")
+autoplay = &"mover"
+
+[node name="Plataforma2" type="AnimatableBody2D" parent="." unique_id=1539476800]
+position = Vector2(902, 343)
+collision_mask = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="Plataforma2" unique_id=1499688084]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_226jh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma2" unique_id=1908476727]
+shape = SubResource("RectangleShape2D_em7hv")
+one_way_collision = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Plataforma2" unique_id=1633210857]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_xhmnk")
+autoplay = &"subir"
+
+[node name="Meta" parent="." unique_id=601953547 instance=ExtResource("8_bqeop")]
+position = Vector2(2124, 337)
 
 [node name="laia" parent="." unique_id=1882728851 instance=ExtResource("4_43mbd")]
 position = Vector2(100, 311)
@@ -73,6 +198,7 @@ position = Vector2(1086, 349)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="suelo" unique_id=1336915179]
 shape = SubResource("RectangleShape2D_1d5kb")
+disabled = true
 
 [node name="ColorRect" type="ColorRect" parent="suelo" unique_id=1644653441]
 offset_left = -1086.0
@@ -95,40 +221,36 @@ position = Vector2(2177, 180)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDer" unique_id=894658416]
 shape = SubResource("RectangleShape2D_sexnx")
 
-[node name="Meta" type="Area2D" parent="." unique_id=2071823964]
-position = Vector2(2125, 330)
-collision_mask = 7
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Meta" unique_id=1375312002]
-shape = SubResource("RectangleShape2D_vyihi")
-
-[node name="ColorRect" type="ColorRect" parent="Meta" unique_id=258011573]
-offset_left = -40.0
-offset_top = -5.0
-offset_right = 40.0
-offset_bottom = 5.0
-color = Color(1, 1, 1, 0.2509804)
-
 [node name="EnemigoAvion" parent="." unique_id=279937684 instance=ExtResource("9_occtb")]
-position = Vector2(445, 324)
+position = Vector2(413, 196)
 
 [node name="EnemigoAvion3" parent="." unique_id=1941812826 instance=ExtResource("9_occtb")]
-position = Vector2(524, 325)
+position = Vector2(594, 194)
 
 [node name="EnemigoAvion2" parent="." unique_id=757765116 instance=ExtResource("9_occtb")]
-position = Vector2(604, 324)
+position = Vector2(1089, 313)
 
 [node name="EnemigoAvion4" parent="." unique_id=1250238857 instance=ExtResource("9_occtb")]
-position = Vector2(673, 326)
+position = Vector2(897, 313)
 
-[node name="EnemigoVolador" parent="." unique_id=1776328230 instance=ExtResource("9_cahvu")]
-position = Vector2(858, 323)
+[node name="libros" parent="." unique_id=1481308472 instance=ExtResource("11_cahvu")]
+position = Vector2(563, 196)
 
-[node name="EnemigoVolador2" parent="." unique_id=563345958 instance=ExtResource("9_cahvu")]
-position = Vector2(902, 322)
+[node name="libros2" parent="." unique_id=1260790873 instance=ExtResource("11_cahvu")]
+position = Vector2(2123, 101)
+dibujo = ExtResource("12_scrsg")
 
-[node name="EnemigoVolador3" parent="." unique_id=1333710976 instance=ExtResource("9_cahvu")]
-position = Vector2(954, 323)
+[node name="libros3" parent="." unique_id=230344726 instance=ExtResource("11_cahvu")]
+position = Vector2(983, 258)
+dibujo = ExtResource("13_226jh")
+
+[node name="libros4" parent="." unique_id=357488109 instance=ExtResource("11_cahvu")]
+position = Vector2(1775, 224)
+dibujo = ExtResource("14_qaxts")
+
+[node name="libros5" parent="." unique_id=1646768182 instance=ExtResource("11_cahvu")]
+position = Vector2(564, 312)
+dibujo = ExtResource("15_ohrmw")
 
 [node name="Completado" type="CanvasLayer" parent="." unique_id=127339842]
 visible = false
@@ -154,5 +276,90 @@ theme_override_font_sizes/font_size = 38
 text = "¡NIVEL COMPLETADO!"
 horizontal_alignment = 1
 
+[node name="Borrador" parent="." unique_id=86119742 instance=ExtResource("18_qaxts")]
+position = Vector2(1780, 140)
+fuerza = -350.0
+
+[node name="Borrador2" parent="." unique_id=652016307 instance=ExtResource("18_qaxts")]
+position = Vector2(1860, 140)
+fuerza = -350.0
+
+[node name="Borrador3" parent="." unique_id=1340148758 instance=ExtResource("18_qaxts")]
+position = Vector2(1940, 140)
+fuerza = -350.0
+
+[node name="Borrador4" parent="." unique_id=172936091 instance=ExtResource("18_qaxts")]
+position = Vector2(2020, 140)
+fuerza = -350.0
+
+[node name="EnemigoSaltador" parent="." unique_id=715404291 instance=ExtResource("19_ohrmw")]
+position = Vector2(1597, 337)
+salto = -400.0
+espera = 1.0
+
+[node name="AnimatedSprite2D" parent="EnemigoSaltador" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("20_xhmnk")
+animation = &"reposo"
+
+[node name="EnemigoSaltador2" parent="." unique_id=414697608 instance=ExtResource("19_ohrmw")]
+position = Vector2(1668, 337)
+salto = -400.0
+espera = 1.0
+
+[node name="AnimatedSprite2D" parent="EnemigoSaltador2" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("20_xhmnk")
+animation = &"reposo"
+
+[node name="EnemigoSaltador3" parent="." unique_id=1892653688 instance=ExtResource("19_ohrmw")]
+position = Vector2(1740, 337)
+salto = -400.0
+espera = 1.0
+
+[node name="AnimatedSprite2D" parent="EnemigoSaltador3" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("20_xhmnk")
+animation = &"reposo"
+
+[node name="EnemigoSaltador4" parent="." unique_id=1387810761 instance=ExtResource("19_ohrmw")]
+position = Vector2(1812, 337)
+salto = -400.0
+espera = 1.0
+
+[node name="AnimatedSprite2D" parent="EnemigoSaltador4" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("20_xhmnk")
+animation = &"reposo"
+
+[node name="EnemigoCentinela" parent="." unique_id=2112548432 instance=ExtResource("22_ywpdr")]
+position = Vector2(1240, 337)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("23_1gxtf")
+
+[node name="EnemigoCentinela2" parent="." unique_id=2125662818 instance=ExtResource("22_ywpdr")]
+position = Vector2(1300, 337)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela2" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("23_1gxtf")
+
+[node name="EnemigoCentinela3" parent="." unique_id=1918420414 instance=ExtResource("22_ywpdr")]
+position = Vector2(1360, 337)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela3" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("23_1gxtf")
+
+[node name="EnemigoCentinela4" parent="." unique_id=1459298101 instance=ExtResource("22_ywpdr")]
+position = Vector2(1420, 337)
+
+[node name="AnimatedSprite2D" parent="EnemigoCentinela4" index="1" unique_id=2019907348]
+sprite_frames = ExtResource("23_1gxtf")
+
+[editable path="HUD"]
 [editable path="laia"]
 [editable path="enara"]
+[editable path="EnemigoSaltador"]
+[editable path="EnemigoSaltador2"]
+[editable path="EnemigoSaltador3"]
+[editable path="EnemigoSaltador4"]
+[editable path="EnemigoCentinela"]
+[editable path="EnemigoCentinela2"]
+[editable path="EnemigoCentinela3"]
+[editable path="EnemigoCentinela4"]

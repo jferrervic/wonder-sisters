@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cwhw4nf5wdbl3"]
+
+[ext_resource type="Texture2D" uid="uid://cqgoii4bqqn7m" path="res://assets/enemigos/saltador/pelotas/pelota_baloncesto/saltar_3.png" id="1_lvcoj"]
+[ext_resource type="Texture2D" uid="uid://7fk2mxahihqq" path="res://assets/enemigos/saltador/pelotas/pelota_baloncesto/saltar_4.png" id="2_ltr1t"]
+[ext_resource type="Texture2D" uid="uid://cgg8gc7wbii0g" path="res://assets/enemigos/saltador/pelotas/pelota_baloncesto/saltar_2.png" id="3_3dgcv"]
+[ext_resource type="Texture2D" uid="uid://hgk0ycy7plk6" path="res://assets/enemigos/saltador/pelotas/pelota_baloncesto/morir_1.png" id="4_8q0sm"]
+[ext_resource type="Texture2D" uid="uid://cljchmtyyvxp4" path="res://assets/enemigos/saltador/pelotas/pelota_baloncesto/morir_2.png" id="5_67d38"]
+[ext_resource type="Texture2D" uid="uid://5lrfwv7ed15s" path="res://assets/enemigos/saltador/pelotas/pelota_baloncesto/saltar_1.png" id="6_n5nik"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ltr1t")
+}],
+"loop": 0,
+"name": &"caer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3dgcv")
+}],
+"loop": 0,
+"name": &"impulso",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8q0sm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_67d38")
+}],
+"loop": 0,
+"name": &"morir",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_n5nik")
+}],
+"loop": 0,
+"name": &"reposo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lvcoj")
+}],
+"loop": 0,
+"name": &"subir",
+"speed": 5.0
+}]

@@ -12,6 +12,19 @@
 [ext_resource type="SpriteFrames" uid="uid://d1gaqxclmup4i" path="res://assets/animaciones/enara_pijama.tres" id="8_0h521"]
 [ext_resource type="PackedScene" uid="uid://ck0oyj2ljlx48" path="res://escenas/enemigo_centinela.tscn" id="9_ynrme"]
 [ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="12_grvqi"]
+[ext_resource type="PackedScene" uid="uid://d4cdie42840ym" path="res://escenas/mecanicas/caja.tscn" id="13_g22fw"]
+[ext_resource type="Texture2D" uid="uid://bo0uo103dfld3" path="res://assets/mecanicas/caja_madera.png" id="14_6dwt3"]
+[ext_resource type="PackedScene" uid="uid://73h0e1fmrawe" path="res://escenas/mecanicas/pocion.tscn" id="15_eu1ms"]
+[ext_resource type="PackedScene" uid="uid://febk7wv7rm4n" path="res://escenas/mecanicas/meta.tscn" id="16_nqva0"]
+
+[sub_resource type="Gradient" id="Gradient_eu1ms"]
+offsets = PackedFloat32Array(0, 0.0021008404, 0.46218488, 1)
+colors = PackedColorArray(0, 0, 0, 0.7176471, 0, 0, 0, 0.29901874, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nqva0"]
+gradient = SubResource("Gradient_eu1ms")
+height = 256
+fill_to = Vector2(0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(1680, 20)
@@ -22,12 +35,9 @@ size = Vector2(10, 360)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sexnx"]
 size = Vector2(10, 360)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vyihi"]
-size = Vector2(80, 10)
-
-[node name="Node2D" type="Node2D" unique_id=886577951]
+[node name="Nivel 1_1" type="Node2D" unique_id=886577951]
 script = ExtResource("1_u0inm")
-siguiente = "uid://danreftcw5g0i"
+siguiente = "uid://dyx2iv0ynce3r"
 
 [node name="Fondos" type="Node2D" parent="." unique_id=862806088]
 
@@ -43,18 +53,33 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="capa2" type="TextureRect" parent="Fondos" unique_id=975500608]
-offset_right = 1680.0
-offset_bottom = 360.0
+offset_left = -1.0
+offset_top = -4.0
+offset_right = 1679.0
+offset_bottom = 356.0
 texture = ExtResource("3_qd684")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="HUD" parent="." unique_id=1315079986 instance=ExtResource("5_grvqi")]
 
+[node name="agujero2" type="TextureRect" parent="." unique_id=1076867948]
+texture_filter = 1
+texture_repeat = 1
+offset_left = 1239.0
+offset_top = 338.0
+offset_right = 1326.0
+offset_bottom = 385.0
+texture = SubResource("GradientTexture2D_nqva0")
+expand_mode = 1
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=903225545]
 scale = Vector2(0.5, 0.5)
-tile_map_data = PackedByteArray("AAABAA4AAAANAAwAAAACAA4AAAANAAwAAAADAA4AAAANAAwAAAAEAA4AAAANAAwAAAAFAA4AAAANAAwAAAAGAA4AAAANAAwAAAAHAA4AAAANAAwAAAAIAA4AAAANAAwAAAAJAA4AAAANAAwAAAAKAA4AAAANAAwAAAALAA4AAAANAAwAAAAMAA4AAAANAAwAAAANAA4AAAANAAwAAAAOAA4AAAANAAwAAAAPAA4AAAANAAwAAAAQAA4AAAANAAwAAAARAA4AAAANAAwAAAASAA4AAAANAAwAAAATAA4AAAANAAwAAAAUAA4AAAANAAwAAAAVAA4AAAANAAwAAAAWAA4AAAANAAwAAAAXAA4AAAANAAwAAAAYAA4AAAANAAwAAAAZAA4AAAANAAwAAAAaAA4AAAANAAwAAAAbAA4AAAANAAwAAAAcAA4AAAANAAwAAAAdAA4AAAANAAwAAAAeAA4AAAANAAwAAAAfAA4AAAANAAwAAAAgAA4AAAANAAwAAAAhAA4AAAANAAwAAAAiAA4AAAANAAwAAAAjAA4AAAANAAwAAAAkAA4AAAANAAwAAAAlAA4AAAANAAwAAAAmAA4AAAANAAwAAAAnAA4AAAANAAwAAAAoAA4AAAANAAwAAAApAA4AAAANAAwAAAAqAA4AAAANAAwAAAArAA4AAAANAAwAAAAsAA4AAAANAAwAAAAtAA4AAAANAAwAAAAuAA4AAAANAAwAAAAvAA4AAAANAAwAAAAwAA4AAAANAAwAAAAxAA4AAAANAAwAAAAyAA4AAAANAAwAAAAzAA4AAAANAAwAAAA0AA4AAAANAAwAAAA1AA4AAAANAAwAAAA2AA4AAAANAAwAAAA3AA4AAAANAAwAAAA4AA4AAAANAAwAAAA5AA4AAAANAAwAAAA6AA4AAAANAAwAAAA7AA4AAAANAAwAAAA8AA4AAAANAAwAAAA9AA4AAAANAAwAAAA+AA4AAAANAAwAAAA/AA4AAAANAAwAAABAAA4AAAANAAwAAABBAA4AAAANAAwAAABCAA4AAAANAAwAAABDAA4AAAANAAwAAABEAA4AAAANAAwAAABFAA4AAAANAAwAAAAAAA4AAAANAAwAAAD//w4AAAANAAwAAABGAA4AAAANAAwAAAA=")
+tile_map_data = PackedByteArray("AAABAA4AAAANAAwAAAACAA4AAAANAAwAAAADAA4AAAANAAwAAAAEAA4AAAANAAwAAAAFAA4AAAANAAwAAAAGAA4AAAANAAwAAAAHAA4AAAANAAwAAAAIAA4AAAANAAwAAAAJAA4AAAANAAwAAAAKAA4AAAANAAwAAAALAA4AAAANAAwAAAAMAA4AAAANAAwAAAANAA4AAAANAAwAAAAOAA4AAAANAAwAAAAPAA4AAAANAAwAAAAQAA4AAAANAAwAAAARAA4AAAANAAwAAAASAA4AAAANAAwAAAATAA4AAAANAAwAAAAUAA4AAAANAAwAAAAVAA4AAAANAAwAAAAWAA4AAAANAAwAAAAXAA4AAAANAAwAAAAYAA4AAAANAAwAAAAZAA4AAAANAAwAAAAaAA4AAAANAAwAAAAeAA4AAAAMAA0AAAAfAA4AAAANAA0AAAAgAA4AAAANAA0AAAAhAA4AAAANAA0AAAAiAA4AAAAOAA0AAAAjAA4AAAAMAAwAAAAkAA4AAAANAAwAAAAlAA4AAAANAAwAAAAmAA4AAAANAAwAAAAnAA4AAAANAAwAAAAoAA4AAAANAAwAAAApAA4AAAANAAwAAAAqAA4AAAANAAwAAAArAA4AAAANAAwAAAAsAA4AAAANAAwAAAAtAA4AAAANAAwAAAAuAA4AAAANAAwAAAAvAA4AAAANAAwAAAAwAA4AAAANAAwAAAAxAA4AAAANAAwAAAAyAA4AAAANAAwAAAAzAA4AAAAOAAwAAAA4AA4AAAANAAwAAAA5AA4AAAANAAwAAAA6AA4AAAANAAwAAAA7AA4AAAANAAwAAAA8AA4AAAANAAwAAAA9AA4AAAANAAwAAAA+AA4AAAANAAwAAAA/AA4AAAANAAwAAABAAA4AAAANAAwAAABBAA4AAAANAAwAAABCAA4AAAANAAwAAABDAA4AAAANAAwAAABEAA4AAAANAAwAAABFAA4AAAANAAwAAAAAAA4AAAANAAwAAAD//w4AAAANAAwAAABGAA4AAAANAAwAAAAbAA4AAAAQABEAAAAcAA4AAAANAA0AAAAdAA4AAAAOAA0AAAAcAA0AAAAQABEAAAAdAA0AAAAOAA0AAAAeAA0AAAAMAAwAAAAdAAwAAAAOAAwAAAAfAA0AAAANAAwAAAAgAA0AAAANAAwAAAAhAA0AAAANAAwAAAAiAA0AAAAOAAwAAAAtAA0AAAANAA0AAAAuAA0AAAANAA0AAAAvAA0AAAANAA0AAAAwAA0AAAAOAA0AAAAtAAoAAAAMAA8AAAAuAAoAAAANAA8AAAAwAAoAAAAOAA8AAAAvAAoAAAANAA8AAAAwAAwAAAAOAAwAAAAvAAwAAAANAAwAAAAuAAwAAAANAAwAAAAtAAwAAAANAAwAAAAcAAwAAAAQABAAAAAbAA0AAAAQABAAAAA3AA4AAAAMAAwAAAAzAA8AAAAOAA0AAAAzABAAAAAOAA0AAAA3AA8AAAAMAA0AAAA3ABAAAAAMAA0AAAAqAAwAAAAMAAwAAAAqAA0AAAAMAA0AAAArAAwAAAANAAwAAAArAA0AAAANAA0AAAAsAAwAAAANAAwAAAAsAA0AAAANAA0AAAAsAAYAAAARAA8AAAAtAAYAAAASAA8AAAAoAAYAAAAQAA8AAAApAAYAAAARAA8AAAAqAAYAAAARAA8AAAAiAAYAAAARAA8AAAAjAAYAAAARAA8AAAAkAAYAAAASAA8AAAAeAAYAAAAQAA8AAAAfAAYAAAARAA8AAAAgAAYAAAARAA8AAAA2AAkAAAAQAA8AAAA3AAkAAAARAA8AAAA4AAkAAAASAA8AAAA2AAcAAAAQAA8AAAA3AAcAAAARAA8AAAA4AAcAAAASAA8AAAA0AAYAAAASAA8AAAAxAAYAAAAQAA8AAAAyAAYAAAARAA8AAAAzAAYAAAARAA8AAAArAAYAAAARAA8AAAAhAAYAAAARAA8AAAA0AAsAAAAQAA8AAAA1AAsAAAARAA8AAAA2AAsAAAASAA8AAAA9AAsAAAARAAwAAAA9AAwAAAARAA0AAAA9AA0AAAARAA4AAAA8AAsAAAAQAAwAAAA8AAwAAAAQAA0AAAA8AA0AAAAQAA4AAAA=")
 tile_set = ExtResource("4_t2hkd")
+
+[node name="Meta" parent="." unique_id=601953547 instance=ExtResource("16_nqva0")]
+position = Vector2(1637, 337)
 
 [node name="laia" parent="." unique_id=1882728851 instance=ExtResource("2_xcrfq")]
 position = Vector2(100, 311)
@@ -73,11 +98,34 @@ limit_right = 1680
 [node name="EnemigoCentinela" parent="." unique_id=279937684 instance=ExtResource("9_ynrme")]
 position = Vector2(400, 339)
 
+[node name="EnemigoCentinela7" parent="." unique_id=234864692 instance=ExtResource("9_ynrme")]
+position = Vector2(733, 315)
+
+[node name="EnemigoCentinela8" parent="." unique_id=1549125494 instance=ExtResource("9_ynrme")]
+position = Vector2(983, 146)
+
+[node name="EnemigoCentinela4" parent="." unique_id=1970373194 instance=ExtResource("9_ynrme")]
+position = Vector2(1548, 339)
+
+[node name="EnemigoCentinela5" parent="." unique_id=940940238 instance=ExtResource("9_ynrme")]
+position = Vector2(1471, 339)
+
+[node name="EnemigoCentinela6" parent="." unique_id=1009514269 instance=ExtResource("9_ynrme")]
+position = Vector2(1404, 339)
+
+[node name="EnemigoCentinela2" parent="." unique_id=1363214113 instance=ExtResource("9_ynrme")]
+position = Vector2(507, 339)
+
+[node name="EnemigoCentinela3" parent="." unique_id=1703220735 instance=ExtResource("9_ynrme")]
+position = Vector2(455, 339)
+
 [node name="suelo" type="StaticBody2D" parent="." unique_id=177796030]
+visible = false
 position = Vector2(840, 349)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="suelo" unique_id=1336915179]
 shape = SubResource("RectangleShape2D_1d5kb")
+disabled = true
 
 [node name="ColorRect" type="ColorRect" parent="suelo" unique_id=1644653441]
 visible = false
@@ -100,20 +148,6 @@ position = Vector2(1685, 180)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDer" unique_id=894658416]
 shape = SubResource("RectangleShape2D_sexnx")
-
-[node name="Meta" type="Area2D" parent="." unique_id=2071823964]
-position = Vector2(1633, 330)
-collision_mask = 7
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Meta" unique_id=1375312002]
-shape = SubResource("RectangleShape2D_vyihi")
-
-[node name="ColorRect" type="ColorRect" parent="Meta" unique_id=258011573]
-offset_left = -40.0
-offset_top = -5.0
-offset_right = 40.0
-offset_bottom = 5.0
-color = Color(1, 1, 1, 0.2509804)
 
 [node name="Completado" type="CanvasLayer" parent="." unique_id=2141164499]
 visible = false
@@ -139,5 +173,15 @@ theme_override_font_sizes/font_size = 38
 text = "¡NIVEL COMPLETADO!"
 horizontal_alignment = 1
 
+[node name="Caja" parent="." unique_id=423906099 instance=ExtResource("13_g22fw")]
+position = Vector2(919, 325)
+
+[node name="Sprite2D" parent="Caja" index="0" unique_id=242188329]
+texture = ExtResource("14_6dwt3")
+
+[node name="pocion" parent="." unique_id=494405804 instance=ExtResource("15_eu1ms")]
+position = Vector2(806, 131)
+
 [editable path="laia"]
 [editable path="enara"]
+[editable path="Caja"]

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b301wqtdkoje2"]
+
+[ext_resource type="PackedScene" uid="uid://btiewtre7p12y" path="res://escenas/viñeta.tscn" id="1_8g7w1"]
+[ext_resource type="Texture2D" uid="uid://cstocxp32hbyk" path="res://assets/viñetas/nivel3_4.png" id="2_rnd6g"]
+
+[node name="viñeta" unique_id=2098455467 instance=ExtResource("1_8g7w1")]
+imagenes = Array[Texture2D]([ExtResource("2_rnd6g")])
+siguiente = "uid://dx5aapr7kn2nj"

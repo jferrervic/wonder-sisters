@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d24s4362hotrw"]
+
+[ext_resource type="Texture2D" uid="uid://jfjjihh1j1ga" path="res://assets/enemigos/volador/nubarron/01_vigilancia.png" id="1_7nsnd"]
+[ext_resource type="Texture2D" uid="uid://ushejdtxwcod" path="res://assets/enemigos/volador/nubarron/02_carga.png" id="2_k6yso"]
+[ext_resource type="Texture2D" uid="uid://pqdnot8ludbi" path="res://assets/enemigos/volador/nubarron/03_descarga.png" id="3_br5al"]
+[ext_resource type="Texture2D" uid="uid://c3auknxcrmysn" path="res://assets/enemigos/volador/nubarron/04_chispas.png" id="4_hu373"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7nsnd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k6yso")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_br5al")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hu373")
+}],
+"loop": 1,
+"name": &"volar",
+"speed": 4.0
+}]

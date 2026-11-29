@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ducrnkguj2txh"]
+
+[ext_resource type="Texture2D" uid="uid://d0t5d6xnajgdv" path="res://assets/mecanicas/02_pisado.png" id="1_ewt7v"]
+[ext_resource type="Texture2D" uid="uid://b0x8voywj5vgt" path="res://assets/mecanicas/03_impulso.png" id="2_0l7fm"]
+[ext_resource type="Texture2D" uid="uid://najwhxo86cgr" path="res://assets/mecanicas/04_recuperacion.png" id="3_6wa8d"]
+[ext_resource type="Texture2D" uid="uid://drdpejch42ath" path="res://assets/mecanicas/01_reposo.png" id="4_gtgwc"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ewt7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0l7fm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6wa8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gtgwc")
+}],
+"loop": 0,
+"name": &"rebotar",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gtgwc")
+}],
+"loop": 1,
+"name": &"reposo",
+"speed": 5.0
+}]

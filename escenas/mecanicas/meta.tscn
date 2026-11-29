@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://febk7wv7rm4n"]
+
+[ext_resource type="SpriteFrames" uid="uid://dmi34y6li8g3a" path="res://assets/animaciones/meta.tres" id="1_i3ren"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(30, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_em7hv"]
+size = Vector2(72, 15)
+
+[node name="Meta" type="Area2D" unique_id=601953547]
+collision_mask = 7
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1880242558]
+position = Vector2(0, -66)
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("1_i3ren")
+animation = &"disponible"
+autoplay = "apagada"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2070582112]
+position = Vector2(0, -39)
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=861970138]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=641612472]
+position = Vector2(0, -7.5)
+shape = SubResource("RectangleShape2D_em7hv")

@@ -5,29 +5,29 @@
 [ext_resource type="SpriteFrames" uid="uid://ca5w3hlvah08v" path="res://assets/animaciones/laia_calle.tres" id="2_yddr7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
-size = Vector2(17, 44)
+size = Vector2(17, 41)
 
 [node name="laia" type="CharacterBody2D" unique_id=1882728851]
 collision_layer = 2
-collision_mask = 5
+floor_max_angle = 0.87266463
 script = ExtResource("1_yddr7")
 velocidad = 140.0
 salto = -330.0
 puede_empujar = true
 
 [node name="Sombra" type="Sprite2D" parent="." unique_id=1886905783]
-position = Vector2(-2, 24)
+position = Vector2(-2, 27)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("2_53mtw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=94055835]
-position = Vector2(0, -2.5)
+position = Vector2(0, 0.5)
 scale = Vector2(0.25, 0.25)
 sprite_frames = ExtResource("2_yddr7")
 animation = &"quieta"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933617674]
-position = Vector2(0, 1)
+position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_1d5kb")
 one_way_collision_margin = 4.0
 
@@ -37,3 +37,5 @@ limit_left = 0
 limit_top = 0
 limit_right = 1280
 limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0

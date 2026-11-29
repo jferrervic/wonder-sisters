@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://fhuafvgv06c3"]
+
+[ext_resource type="Script" uid="uid://b8rq8uq70u686" path="res://scripts/coger.gd" id="1_bk4wx"]
+[ext_resource type="Texture2D" uid="uid://n7p4i7wpr1pv" path="res://assets/items/platano.png" id="2_xr3nq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
+radius = 12.0
+
+[node name="comida" type="Area2D" unique_id=1481308472]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_bk4wx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2070663317]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_xr3nq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719894406]
+shape = SubResource("CircleShape2D_1d5kb")

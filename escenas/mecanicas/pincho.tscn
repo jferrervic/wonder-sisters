@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bts43hhxga2bf"]
+
+[ext_resource type="Texture2D" uid="uid://cdwsw4j6uuuco" path="res://assets/mecanicas/pinchos_amatista_3.png" id="1_ke27n"]
+[ext_resource type="Script" uid="uid://dtalpljihdomp" path="res://scripts/pincho.gd" id="1_tn2ae"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_em7hv"]
+size = Vector2(69, 15)
+
+[node name="Pincho" type="Area2D" unique_id=1903746893]
+collision_mask = 7
+script = ExtResource("1_tn2ae")
+distancia = 72.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=365835661]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ke27n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1110869296]
+position = Vector2(0.5, 4.5)
+shape = SubResource("RectangleShape2D_em7hv")

@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://byu0npb3q31jv"]
+
+[ext_resource type="Texture2D" uid="uid://nghy6f7s7bgk" path="res://assets/enemigos/saltador/nubecita/saltar_4.png" id="1_uh0dr"]
+[ext_resource type="Texture2D" uid="uid://6p6ajxr14nr4" path="res://assets/enemigos/saltador/nubecita/saltar_2.png" id="2_ssvg2"]
+[ext_resource type="Texture2D" uid="uid://cohua2k4fgeue" path="res://assets/enemigos/saltador/nubecita/morir_1.png" id="3_ax4kx"]
+[ext_resource type="Texture2D" uid="uid://d2ljiyeibd6oa" path="res://assets/enemigos/saltador/nubecita/morir_2.png" id="4_taw4k"]
+[ext_resource type="Texture2D" uid="uid://dbnpctgl0sqcy" path="res://assets/enemigos/saltador/nubecita/saltar_1.png" id="5_3neb4"]
+[ext_resource type="Texture2D" uid="uid://bx16jidhcqkgt" path="res://assets/enemigos/saltador/nubecita/saltar_3.png" id="6_xp63f"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uh0dr")
+}],
+"loop": 0,
+"name": &"caer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ssvg2")
+}],
+"loop": 0,
+"name": &"impulso",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ax4kx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_taw4k")
+}],
+"loop": 0,
+"name": &"morir",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_3neb4")
+}],
+"loop": 0,
+"name": &"reposo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_xp63f")
+}],
+"loop": 0,
+"name": &"subir",
+"speed": 5.0
+}]

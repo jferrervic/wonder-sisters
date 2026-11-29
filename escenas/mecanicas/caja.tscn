@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d4cdie42840ym"]
+
+[ext_resource type="Texture2D" uid="uid://df75it3b2tq4j" path="res://assets/mecanicas/caja_cubito.png" id="1_v6r32"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(24, 24)
+
+[node name="Caja" type="RigidBody2D" unique_id=423906099]
+can_sleep = false
+lock_rotation = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=242188329]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_v6r32")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=271485619]
+shape = SubResource("RectangleShape2D_1d5kb")

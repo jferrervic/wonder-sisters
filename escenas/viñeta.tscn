@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://btiewtre7p12y"]
+
+[ext_resource type="Script" uid="uid://bav6g5saflckf" path="res://scripts/viñeta.gd" id="1_dkj6y"]
+[ext_resource type="Texture2D" uid="uid://d2gfy3u8q7rcy" path="res://assets/viñetas/efectos/marco.png" id="1_i5aum"]
+[ext_resource type="Texture2D" uid="uid://s8xembkrdh6m" path="res://assets/viñetas/nivel1_1.png" id="2_l6rrt"]
+[ext_resource type="Texture2D" uid="uid://djtoapredb3ld" path="res://assets/viñetas/efectos/humo_arriba.png" id="2_vlres"]
+[ext_resource type="Texture2D" uid="uid://bmcmpv3drbamq" path="res://assets/viñetas/nivel1_2.png" id="3_mfgvv"]
+[ext_resource type="Texture2D" uid="uid://6240e3fp6f71" path="res://assets/viñetas/efectos/humo_abajo.png" id="3_vlres"]
+[ext_resource type="Texture2D" uid="uid://pulvpgr13tvv" path="res://assets/viñetas/nivel1_3.png" id="4_02grq"]
+[ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="8_l6rrt"]
+
+[node name="viñeta" type="Control" unique_id=2098455467]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dkj6y")
+imagenes = Array[Texture2D]([ExtResource("2_l6rrt"), ExtResource("3_mfgvv"), ExtResource("4_02grq")])
+siguiente = "uid://ywyeh71lsddu"
+
+[node name="imagen" type="TextureRect" parent="." unique_id=1344300086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="marco" type="TextureRect" parent="." unique_id=1356122379]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_i5aum")
+expand_mode = 1
+
+[node name="humo1" type="Parallax2D" parent="." unique_id=457372480]
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-10, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="humo1" unique_id=2105342124]
+position = Vector2(0, -25)
+texture = ExtResource("2_vlres")
+centered = false
+
+[node name="humo2" type="Parallax2D" parent="." unique_id=1729339629]
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(14, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="humo2" unique_id=372747761]
+position = Vector2(0, 275)
+texture = ExtResource("3_vlres")
+centered = false
+
+[node name="negro" type="ColorRect" parent="." unique_id=1011822754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Controles" type="Label" parent="." unique_id=380165087]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 323.0
+offset_right = 633.0
+offset_bottom = 368.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_l6rrt")
+theme_override_font_sizes/font_size = 12
+text = "ESC - SALTAR ESCENA
+INTRO / BARRA ESPACIADORA / BOTON IZQUIERDO RATÓN - AVANZAR ESCENA"
+horizontal_alignment = 2

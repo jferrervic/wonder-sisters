@@ -3,6 +3,7 @@ extends Area2D
 @export var recorrido := 120.0   # Distancia que vuela hacia la derecha.
 @export var velocidad := 40.0
 @export var onda := 6.0          # Lo que sube y baja. 0 = vuela recto.
+@export var se_puede_pisar := true   # El nubarron no, que da calambre (:.
 
 var inicio := Vector2.ZERO
 var lado := 1
@@ -37,15 +38,17 @@ func _on_body_entered(body: Node2D) -> void:
 	if muerto or not body is CharacterBody2D:
 		return
 	# Si le cae encima, lo aplasta y rebota.
-	if body.velocity.y > 0 and body.position.y < position.y - 15:
+	#if body.velocity.y > 0 and body.position.y < position.y - 15:
+	# Si se puede pisar y le cae encima lo mata, menos nubarron.
+	if se_puede_pisar and body.velocity.y > 0 and body.position.y < position.y - 15:
 		body.velocity.y = -200
 		morir()
-	# Si no, daño.
+	# Si no, daño ->
 	else:
 		body.herida()
 
 ##LOGICA MORIR##
-# Animación de morir y, al acabar, se borra.
+# Animación de morir y se reestablece.
 func morir() -> void:
 	muerto = true
 	$AnimatedSprite2D.play("morir")

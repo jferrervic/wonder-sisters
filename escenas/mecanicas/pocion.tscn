@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://73h0e1fmrawe"]
+
+[ext_resource type="Script" uid="uid://dqq6y72akwffe" path="res://scripts/pocion.gd" id="1_4k2jb"]
+[ext_resource type="Texture2D" uid="uid://bly2osy8bensc" path="res://assets/mecanicas/pocion_corazon.png" id="1_7i1tn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(18, 22)
+
+[node name="pocion" type="Area2D" unique_id=494405804]
+collision_mask = 7
+script = ExtResource("1_4k2jb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1468558092]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_7i1tn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797720383]
+shape = SubResource("RectangleShape2D_1d5kb")
