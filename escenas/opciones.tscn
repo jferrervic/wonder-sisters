@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cpn5brg1ucfos"]
+
+[ext_resource type="Script" uid="uid://bleyymewjjrby" path="res://scripts/opciones.gd" id="1_l6ykc"]
+[ext_resource type="Texture2D" uid="uid://cwlfxmkn0emdc" path="res://assets/portada/cielo.png" id="2_6soht"]
+[ext_resource type="Texture2D" uid="uid://chh40um375mv3" path="res://assets/portada/nubes.png" id="3_3aarh"]
+[ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="4_lqae7"]
+[ext_resource type="Texture2D" uid="uid://cfsn4cgi25ftc" path="res://assets/portada/logo.png" id="6_1mmk2"]
+[ext_resource type="Texture2D" uid="uid://x7lxqu17dfya" path="res://assets/portada/portada.png" id="7_fa0ds"]
+[ext_resource type="Theme" uid="uid://da36obf66q52l" path="res://assets/portada/botones_menu.tres" id="8_botones"]
+[ext_resource type="StyleBoxFlat" uid="uid://dnck54onx4u6q" path="res://assets/portada/boton_atras.tres" id="6_atras"]
+[ext_resource type="Script" uid="uid://k8boq7try6qr" path="res://scripts/boton_escena.gd" id="9_escena"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3f0p"]
+content_margin_top = 10.0
+bg_color = Color(1, 0.95686275, 0.8392157, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ifyi"]
+content_margin_top = 10.0
+bg_color = Color(1, 0.8392157, 0.3529412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 3)
+
+[node name="Opciones" type="Control" unique_id=1261399856]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6ykc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=741337911]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.09019608, 0, 0.2, 1)
+
+[node name="cielo" type="Sprite2D" parent="." unique_id=471900097]
+position = Vector2(0, 1)
+scale = Vector2(0.5, 0.44166666)
+texture = ExtResource("2_6soht")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1239082853]
+scroll_offset = Vector2(-312, 183)
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-8, 0)
+
+[node name="Nubes" type="Sprite2D" parent="Parallax2D" unique_id=627477109]
+position = Vector2(395, -165)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_3aarh")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2070792084]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 143.0
+offset_right = 282.0
+offset_bottom = 291.0
+theme_override_constants/separation = 8
+
+[node name="BotonDificultad" type="Button" parent="VBoxContainer" unique_id=645767230]
+custom_minimum_size = Vector2(110, 23)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_focus_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_pressed_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_hover_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_lqae7")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_y3f0p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ifyi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ifyi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_8ifyi")
+
+[node name="BotonInterfaz" type="Button" parent="VBoxContainer" unique_id=1600843567]
+custom_minimum_size = Vector2(110, 23)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_focus_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_pressed_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_hover_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_lqae7")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_y3f0p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ifyi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ifyi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_8ifyi")
+
+[node name="BotonControles" type="Button" parent="VBoxContainer" unique_id=1398473690]
+custom_minimum_size = Vector2(110, 23)
+layout_mode = 2
+theme = ExtResource("8_botones")
+text = "CONTROLES"
+script = ExtResource("9_escena")
+escena = "res://escenas/controles.tscn"
+
+[node name="BotonVolver" type="Button" parent="VBoxContainer" unique_id=179021127]
+custom_minimum_size = Vector2(110, 23)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_focus_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_pressed_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_hover_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_lqae7")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = ExtResource("6_atras")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8ifyi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ifyi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_8ifyi")
+text = "ATRÁS"
+
+[node name="logo" type="Sprite2D" parent="." unique_id=1499548832]
+position = Vector2(79, 26)
+scale = Vector2(0.23999998, 0.23999998)
+texture = ExtResource("6_1mmk2")
+centered = false
+
+[node name="cuarto" type="Sprite2D" parent="." unique_id=1044337049]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_fa0ds")
+centered = false

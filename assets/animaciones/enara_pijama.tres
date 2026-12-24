@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://by7agaag2rxv7" path="res://assets/personajes/enara/enara_pijama/quieta_ojos.png" id="16_h3p1t"]
 [ext_resource type="Texture2D" uid="uid://dja43mxsv6ill" path="res://assets/personajes/enara/enara_pijama/saltar_impulso.png" id="17_0gyhb"]
 [ext_resource type="Texture2D" uid="uid://bb1np2d87ory" path="res://assets/personajes/enara/enara_pijama/saltar_subir.png" id="18_y4mfa"]
+[ext_resource type="Texture2D" path="res://assets/personajes/enara/enara_pijama/golpe_1.png" id="90_golpe1"]
+[ext_resource type="Texture2D" path="res://assets/personajes/enara/enara_pijama/golpe_2.png" id="91_golpe2"]
 
 [resource]
 animations = [{
@@ -114,4 +116,15 @@ animations = [{
 "loop": 0,
 "name": &"saltar",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("90_golpe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_golpe2")
+}],
+"loop": 0,
+"name": &"herida",
+"speed": 6.0
 }]

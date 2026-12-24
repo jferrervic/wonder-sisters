@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://febk7wv7rm4n"]
 
 [ext_resource type="SpriteFrames" uid="uid://dmi34y6li8g3a" path="res://assets/animaciones/meta.tres" id="1_i3ren"]
+[ext_resource type="AudioStream" uid="uid://bhe7fjlm7p0v2" path="res://assets/sonido/efectos/meta_disponible.wav" id="2_disponible"]
+[ext_resource type="AudioStream" uid="uid://c6lgkoy03xv0r" path="res://assets/sonido/efectos/meta_juntas.wav" id="3_victoria"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(30, 48)
@@ -27,3 +29,11 @@ shape = SubResource("RectangleShape2D_1d5kb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=641612472]
 position = Vector2(0, -7.5)
 shape = SubResource("RectangleShape2D_em7hv")
+
+[node name="SonidoDisponible" type="AudioStreamPlayer" parent="." unique_id=904471338]
+stream = ExtResource("2_disponible")
+volume_db = -16.0
+
+[node name="SonidoVictoria" type="AudioStreamPlayer" parent="." unique_id=1703619127]
+stream = ExtResource("3_victoria")
+volume_db = -15.0

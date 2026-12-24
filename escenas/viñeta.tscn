@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://6240e3fp6f71" path="res://assets/viñetas/efectos/humo_abajo.png" id="3_vlres"]
 [ext_resource type="Texture2D" uid="uid://pulvpgr13tvv" path="res://assets/viñetas/nivel1_3.png" id="4_02grq"]
 [ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="8_l6rrt"]
+[ext_resource type="AudioStream" uid="uid://bl8xvlvpqi3qp" path="res://assets/sonido/efectos/pasar_vineta.wav" id="10_pasar_vineta"]
 
 [node name="viñeta" type="Control" unique_id=2098455467]
 layout_mode = 3
@@ -80,3 +81,7 @@ theme_override_font_sizes/font_size = 12
 text = "ESC - SALTAR ESCENA
 INTRO / BARRA ESPACIADORA / BOTON IZQUIERDO RATÓN - AVANZAR ESCENA"
 horizontal_alignment = 2
+
+[node name="SonidoPagina" type="AudioStreamPlayer" parent="." unique_id=1638714225]
+stream = ExtResource("10_pasar_vineta")
+volume_db = -19.0

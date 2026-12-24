@@ -23,6 +23,7 @@ func al_tocar(cuerpo: Node2D) -> void:
 	if cogido or (cuerpo != nivel.laia and cuerpo != nivel.enara):
 		return
 	cogido = true
+	$SonidoItem.play()   # Sonido al recoger el objeto.
 	nivel.coger_item()
 	var irse := create_tween()
 	irse.tween_property(self, "scale", Vector2(1.6, 1.6), 0.25)

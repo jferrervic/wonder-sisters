@@ -37,11 +37,11 @@ func _on_body_entered(body: Node2D) -> void:
 	# Solo cuentan las hermanas. Ni suelo ni cajas.
 	if muerto or not body is CharacterBody2D:
 		return
-	# Si le cae encima, lo aplasta y rebota.
-	#if body.velocity.y > 0 and body.position.y < position.y - 15:
 	# Si se puede pisar y le cae encima lo mata, menos nubarron.
-	if se_puede_pisar and body.velocity.y > 0 and body.position.y < position.y - 15:
+	# Basta con que esté cayendo y por encima de él (igual que el centinela).
+	if se_puede_pisar and body.velocity.y > 0 and body.global_position.y < global_position.y:
 		body.velocity.y = -200
+		body.congelar()   # Impact frame al pisarlo.
 		morir()
 	# Si no, daño ->
 	else:
@@ -50,7 +50,14 @@ func _on_body_entered(body: Node2D) -> void:
 ##LOGICA MORIR##
 # Animación de morir y se reestablece.
 func morir() -> void:
+	if muerto:   # Otra bola de fuego puede alcanzarlo durante la animación.
+		return
+	$SonidoGolpe.play()
 	muerto = true
 	$AnimatedSprite2D.play("morir")
 	await $AnimatedSprite2D.animation_finished
+	if $SonidoGolpe.playing:   # Deja acabar la explosión de la avioneta.
+		hide()
+		$CollisionShape2D.disabled = true
+		await $SonidoGolpe.finished
 	queue_free()

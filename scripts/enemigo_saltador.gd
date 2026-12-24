@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var salto := -220.0   # Fuerza del salto. Más negativo  más alto.
+@export var salto := -220.0   # Fuerza del salto. Más negativo más alto.
 @export var espera := 1.5     # Segundos quieto entre salto y salto.
 @export var gravedad := 600.0
 
@@ -34,6 +34,7 @@ func _physics_process(delta: float) -> void:
 		if tiempo <= 0:
 			velocidad_y = salto
 			en_el_aire = true
+			$SonidoRebote.play()   # Rebote al despegar.
 
 	##LOGICA ANIMACION##
 	# Un dibujo para cada momento del salto
@@ -67,13 +68,14 @@ func _on_body_entered(body: Node2D) -> void:
 	# Si cae y esta por encima del bicho lo mata, con lo de -30 a veces fallaba.
 	if body.velocity.y > 0 and body.global_position.y < global_position.y:
 		body.velocity.y = -200
+		body.congelar()   # Impact frame al pisarlo.
 		morir()
-	# Si no, daño.
 	else:
 		body.herida()
 
 ##LOGICA MORIR##
 func morir() -> void:
+	$SonidoGolpe.play()
 	muerto = true
 	$sombra.visible = false
 	$AnimatedSprite2D.play("morir")

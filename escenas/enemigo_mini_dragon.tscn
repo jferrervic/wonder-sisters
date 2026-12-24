@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ssra30iktay7"]
+
+[ext_resource type="SpriteFrames" path="res://assets/animaciones/mini_dragon.tres" id="1_r7jkv"]
+[ext_resource type="Script" uid="uid://b6d58egk1km5s" path="res://scripts/mini_dragon.gd" id="1_xnxam"]
+[ext_resource type="AudioStream" uid="uid://clmlfm561v73g" path="res://assets/sonido/efectos/dragon_noqueado.wav" id="3_dragon_noqueado"]
+[ext_resource type="AudioStream" uid="uid://vk7utyabkyc7" path="res://assets/sonido/efectos/dragon_herida.wav" id="4_dragon_herida"]
+[ext_resource type="PackedScene" uid="uid://ilw8q5b3gccd" path="res://escenas/mecanicas/flecha.tscn" id="5_flecha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(60, 60)
+
+[node name="MiniDragon" type="Area2D" unique_id=1984653578]
+z_index = 10
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_xnxam")
+recorrido = 45.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=393640862]
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("1_r7jkv")
+animation = &"andar"
+offset = Vector2(0, -252)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1103677373]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="SonidoGolpe" type="AudioStreamPlayer" parent="." unique_id=1461930818]
+stream = ExtResource("3_dragon_noqueado")
+volume_db = -16.0
+
+[node name="SonidoHerida" type="AudioStreamPlayer" parent="." unique_id=1627531210]
+stream = ExtResource("4_dragon_herida")
+volume_db = -16.0
+
+[node name="Flecha" parent="." unique_id=1498755400 instance=ExtResource("5_flecha")]
+visible = false
+z_index = 11
+position = Vector2(0, -60)
+scale = Vector2(0.5, 0.5)

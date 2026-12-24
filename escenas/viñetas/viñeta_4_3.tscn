@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dibq34eo84tcn"]
+
+[ext_resource type="PackedScene" uid="uid://btiewtre7p12y" path="res://escenas/viñeta.tscn" id="1_7bmv8"]
+[ext_resource type="Texture2D" uid="uid://dd8tfp7j5jguc" path="res://assets/viñetas/nivel4_5.png" id="2_hby0s"]
+[ext_resource type="Texture2D" uid="uid://chdalcnxf3kob" path="res://assets/viñetas/nivel4_6.png" id="3_q6os6"]
+[ext_resource type="Texture2D" uid="uid://blorjn80ijr7v" path="res://assets/viñetas/nivel4_7.png" id="4_0x50h"]
+[ext_resource type="AudioStream" uid="uid://crt3s7bcppyt0" path="res://assets/musica/nivel_4_3.ogg" id="musica"]
+
+[node name="viñeta" unique_id=2098455467 instance=ExtResource("1_7bmv8")]
+musica = ExtResource("musica")
+imagenes = Array[Texture2D]([ExtResource("2_hby0s"), ExtResource("3_q6os6"), ExtResource("4_0x50h")])
+siguiente = "uid://62aukj7s6ax6"

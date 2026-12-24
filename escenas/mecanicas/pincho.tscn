@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bts43hhxga2bf"]
 
-[ext_resource type="Texture2D" uid="uid://cdwsw4j6uuuco" path="res://assets/mecanicas/pinchos_amatista_3.png" id="1_ke27n"]
+[ext_resource type="Texture2D" uid="uid://cdwsw4j6uuuco" path="res://assets/mecanicas/pinchos/pinchos_amatista_3.png" id="1_ke27n"]
 [ext_resource type="Script" uid="uid://dtalpljihdomp" path="res://scripts/pincho.gd" id="1_tn2ae"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_em7hv"]

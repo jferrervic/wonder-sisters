@@ -29,8 +29,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if muerto or not body is CharacterBody2D:
 		return
 	# Si la hermana le cae encima, lo aplasta y rebota.
-	if body.velocity.y > 0 and body.position.y < position.y - 30:
+	# Basta con que esté cayendo y por encima de sus pies (antes -30 era muy justo al caer rápido).
+	if body.velocity.y > 0 and body.global_position.y < global_position.y:
 		body.velocity.y = -200
+		$SonidoGolpe.play()   # La pelusa roja también pasa por aquí en el primer pisotón.
+		body.congelar()   # Impact frame al pisarlo.
 		morir()
 	# Daño que hace.
 	else:

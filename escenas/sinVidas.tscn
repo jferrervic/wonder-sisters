@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cqt3smq161hd7"]
+
+[ext_resource type="AudioStream" uid="uid://b5bwny1vl8gu6" path="res://assets/sonido/efectos/sin_vidas.wav" id="1_g4qwj"]
+[ext_resource type="Script" uid="uid://blplvhq1ruf4l" path="res://scripts/sinVidas.gd" id="2_cxky5"]
+[ext_resource type="SpriteFrames" uid="uid://ctroii0mggcr3" path="res://assets/animaciones/cortinilla_estrella.tres" id="3_estrella"]
+
+[node name="sinVidas" type="AudioStreamPlayer" unique_id=1175354366]
+process_mode = 3
+stream = ExtResource("1_g4qwj")
+volume_db = -18.0
+script = ExtResource("2_cxky5")
+
+[node name="Espera" type="Timer" parent="." unique_id=1199521839]
+wait_time = 0.25
+one_shot = true
+autostart = true
+ignore_time_scale = true
+
+[node name="Cortinilla" type="CanvasLayer" parent="." unique_id=1350716972]
+layer = 100
+
+[node name="Estrella" type="AnimatedSprite2D" parent="Cortinilla" unique_id=268548701]
+texture_filter = 2
+position = Vector2(320, 180)
+sprite_frames = ExtResource("3_estrella")
+animation = &"cerrar"

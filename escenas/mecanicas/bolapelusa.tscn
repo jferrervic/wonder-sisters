@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bjgg5h6j6o7wd"]
+
+[ext_resource type="Texture2D" uid="uid://dey5pls7an4ky" path="res://assets/mecanicas/pelusabola/pelusa_1.png" id="1_3brsf"]
+[ext_resource type="Script" uid="uid://cuvk0ijp4nj33" path="res://scripts/bolapelusa.gd" id="1_4wbxq"]
+[ext_resource type="SpriteFrames" uid="uid://byjgtjvh5hg3i" path="res://assets/animaciones/pelusa.tres" id="3_2fjmp"]
+[ext_resource type="AudioStream" uid="uid://suy70rhy2plo" path="res://assets/sonido/efectos/enemigo_derrotado.wav" id="4_golpe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
+radius = 12.0
+
+[node name="Area2D" type="Area2D" unique_id=384885481]
+collision_layer = 0
+collision_mask = 7
+script = ExtResource("1_4wbxq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2088695727]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3brsf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497645766]
+shape = SubResource("CircleShape2D_1d5kb")
+
+[node name="Morir" type="AnimatedSprite2D" parent="." unique_id=1751125171]
+visible = false
+scale = Vector2(0.22, 0.22)
+sprite_frames = ExtResource("3_2fjmp")
+animation = &"morir"
+
+[node name="SonidoGolpe" type="AudioStreamPlayer" parent="." unique_id=1461930819]
+stream = ExtResource("4_golpe")

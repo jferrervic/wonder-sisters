@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cwvigvr02erbg"]
+
+[ext_resource type="Texture2D" uid="uid://b3tbxqmbtycrw" path="res://assets/enemigos/padre_boss/grito_1_agachar.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://teduo84nd8b" path="res://assets/enemigos/padre_boss/grito_2_inicio.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ma88fk7r2m5t" path="res://assets/enemigos/padre_boss/grito_3_humo.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cd37uqptyj5pl" path="res://assets/enemigos/padre_boss/andar_1.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cgdp6ye0l15s3" path="res://assets/enemigos/padre_boss/andar_2.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://d47c7cqkqeho" path="res://assets/enemigos/padre_boss/andar_3.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://ndt453802t8w" path="res://assets/enemigos/padre_boss/andar_4.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://c71lk8ahvgf0o" path="res://assets/enemigos/padre_boss/enfadado.png" id="8_p3fy6"]
+[ext_resource type="Texture2D" uid="uid://duhi45wb0x86a" path="res://assets/enemigos/padre_boss/dolor_1_impacto.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://bdjfbiq20ml7c" path="res://assets/enemigos/padre_boss/dolor_2_sacudida.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://bq63uawqiyhxd" path="res://assets/enemigos/padre_boss/dolor_3_recuperar.png" id="11"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.25,
+"texture": ExtResource("5")
+}, {
+"duration": 1.25,
+"texture": ExtResource("6")
+}, {
+"duration": 1.25,
+"texture": ExtResource("7")
+}, {
+"duration": 1.25,
+"texture": ExtResource("8")
+}],
+"loop": 1,
+"name": &"andar",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.2,
+"texture": ExtResource("10")
+}, {
+"duration": 1.5,
+"texture": ExtResource("11")
+}, {
+"duration": 5.0,
+"texture": ExtResource("8_p3fy6")
+}],
+"loop": 0,
+"name": &"dolor",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("8_p3fy6")
+}],
+"loop": 1,
+"name": &"enfadado",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("8_p3fy6")
+}, {
+"duration": 1.8,
+"texture": ExtResource("2")
+}, {
+"duration": 1.4,
+"texture": ExtResource("3")
+}, {
+"duration": 3.5,
+"texture": ExtResource("4")
+}, {
+"duration": 1.2,
+"texture": ExtResource("3")
+}, {
+"duration": 1.4,
+"texture": ExtResource("2")
+}, {
+"duration": 3.8,
+"texture": ExtResource("8_p3fy6")
+}],
+"loop": 0,
+"name": &"gritar",
+"speed": 10.0
+}]

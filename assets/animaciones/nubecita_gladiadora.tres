@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemigos/saltador/nubecita_gladiadora/saltar_4.png" id="1_uh0dr"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/saltador/nubecita_gladiadora/saltar_2.png" id="2_ssvg2"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/saltador/nubecita_gladiadora/morir_1.png" id="3_ax4kx"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/saltador/nubecita_gladiadora/morir_2.png" id="4_taw4k"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/saltador/nubecita_gladiadora/saltar_1.png" id="5_3neb4"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/saltador/nubecita_gladiadora/saltar_3.png" id="6_xp63f"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uh0dr")
+}],
+"loop": 0,
+"name": &"caer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ssvg2")
+}],
+"loop": 0,
+"name": &"impulso",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ax4kx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_taw4k")
+}],
+"loop": 0,
+"name": &"morir",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_3neb4")
+}],
+"loop": 0,
+"name": &"reposo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_xp63f")
+}],
+"loop": 0,
+"name": &"subir",
+"speed": 5.0
+}]

@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://drvlul7yfbx2t" path="res://assets/animaciones/avion.tres" id="2_8il4a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjj7p"]
-size = Vector2(30, 11)
+size = Vector2(26, 9)
 
 [node name="EnemigoAvion" unique_id=279937684 instance=ExtResource("1_2shh8")]
 

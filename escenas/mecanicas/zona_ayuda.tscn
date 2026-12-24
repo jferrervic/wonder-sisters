@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cyf67gj6k624x"]
+
+[ext_resource type="Script" uid="uid://8dmoaktsxdtt" path="res://scripts/zona_ayuda.gd" id="1_zona"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zona"]
+resource_local_to_scene = true
+size = Vector2(100, 120)
+
+[node name="ZonaAyuda" type="Area2D" unique_id=1275902110]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_zona")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1275902111]
+shape = SubResource("RectangleShape2D_zona")

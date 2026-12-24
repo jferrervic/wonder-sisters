@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemigos/volador/avioneta/volar_1.png" id="1_av"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/volador/avioneta/volar_2.png" id="2_av"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/volador/avioneta/volar_3.png" id="3_av"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/volador/avioneta/volar_4.png" id="4_av"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/volador/avioneta/morir_1.png" id="5_av"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/volador/avioneta/morir_2.png" id="6_av"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("5_av")},
+{"duration": 1.0, "texture": ExtResource("6_av")}],
+"loop": 0,
+"name": &"morir",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("1_av")},
+{"duration": 1.0, "texture": ExtResource("2_av")},
+{"duration": 1.0, "texture": ExtResource("3_av")},
+{"duration": 1.0, "texture": ExtResource("4_av")}],
+"loop": 1,
+"name": &"volar",
+"speed": 8.0
+}]

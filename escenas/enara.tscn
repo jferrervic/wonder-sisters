@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://bawe5vpyd7n2t" path="res://scripts/hermana.gd" id="1_daj2g"]
 [ext_resource type="Texture2D" uid="uid://b2r8mkstalp45" path="res://assets/tilesets/sombra_pies.png" id="2_0tr14"]
 [ext_resource type="SpriteFrames" uid="uid://cyxkkwgon2jqb" path="res://assets/animaciones/enara_calle.tres" id="2_daj2g"]
+[ext_resource type="AudioStream" uid="uid://bwwql3tqkmru2" path="res://assets/sonido/efectos/salto.wav" id="4_salto"]
+[ext_resource type="AudioStream" uid="uid://0t0ucatlo5n3" path="res://assets/sonido/efectos/enara_bola.wav" id="5_bola"]
+[ext_resource type="AudioStream" uid="uid://qd0nymbxsoff" path="res://assets/sonido/efectos/herida_enara.wav" id="6_herida"]
+[ext_resource type="AudioStream" uid="uid://bfy24uy07ela8" path="res://assets/sonido/efectos/cambio_enara.wav" id="7_cambio"]
+[ext_resource type="AudioStream" uid="uid://7x2t6gnmftun" path="res://assets/sonido/efectos/aterrizaje.wav" id="10_aterrizaje"]
+[ext_resource type="SpriteFrames" uid="uid://q2ymnrrr5ufv" path="res://assets/animaciones/ayudas.tres" id="17_ayudas"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(15, 36)
@@ -16,14 +22,15 @@ salto = -250.0
 color_flecha = Color(0.98039216, 0.46666667, 0.4117647, 1)
 puede_agacharse = true
 alto_bola = 23.75
+congelado_golpe = 0.08
 
 [node name="Sombra" type="Sprite2D" parent="." unique_id=682202323]
-position = Vector2(-0.3, 26.75)
-scale = Vector2(0.24, 0.24)
+position = Vector2(-0.3, 25.555)
+scale = Vector2(0.24, 0.13136362)
 texture = ExtResource("2_0tr14")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1419724470]
-position = Vector2(0, 3)
+position = Vector2(0, 2)
 scale = Vector2(0.25, 0.25)
 sprite_frames = ExtResource("2_daj2g")
 animation = &"quieta"
@@ -41,4 +48,71 @@ limit_top = 0
 limit_right = 1280
 limit_bottom = 360
 position_smoothing_enabled = true
-position_smoothing_speed = 3.0
+position_smoothing_speed = 8.0
+
+[node name="Polvo" type="CPUParticles2D" parent="." unique_id=2038948711]
+position = Vector2(0, 23)
+emitting = false
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1)
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 35.0
+damping_min = 60.0
+damping_max = 80.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.9098039, 0.8627451, 0.78431374, 0.7058824)
+
+[node name="PolvoPasos" type="CPUParticles2D" parent="." unique_id=1474019319]
+position = Vector2(0, 23)
+emitting = false
+amount = 4
+lifetime = 0.15000000000000002
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 15.0
+damping_min = 30.0
+damping_max = 40.0
+scale_amount_min = 1.5
+scale_amount_max = 2.0
+color = Color(0.9098039, 0.8627451, 0.78431374, 0.47058824)
+
+[node name="SonidoSalto" type="AudioStreamPlayer" parent="." unique_id=1774371789]
+stream = ExtResource("4_salto")
+volume_db = -21.0
+pitch_scale = 1.08
+
+[node name="SonidoBola" type="AudioStreamPlayer" parent="." unique_id=1792158716]
+stream = ExtResource("5_bola")
+volume_db = -22.0
+
+[node name="SonidoHerida" type="AudioStreamPlayer" parent="." unique_id=1213355083]
+stream = ExtResource("6_herida")
+
+[node name="SonidoCambio" type="AudioStreamPlayer" parent="." unique_id=1482965922]
+stream = ExtResource("7_cambio")
+volume_db = -16.0
+
+[node name="SonidoAterrizaje" type="AudioStreamPlayer" parent="." unique_id=1638714224]
+stream = ExtResource("10_aterrizaje")
+volume_db = -23.0
+pitch_scale = 1.08
+
+[node name="Ayuda" type="AnimatedSprite2D" parent="." unique_id=1275902121]
+visible = false
+z_index = 5
+position = Vector2(0, -75)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("17_ayudas")
+animation = &"andar_enara"
+autoplay = "andar_enara"

@@ -1,12 +1,15 @@
 [gd_scene format=4 uid="uid://d22fl7n41cvay"]
 
 [ext_resource type="Script" uid="uid://d3m18qfgeg4qk" path="res://scripts/nivel.gd" id="1_0qpyy"]
-[ext_resource type="Texture2D" uid="uid://ebx0cvm567dy" path="res://assets/fondos/nivel2/2_1_camino_colegio/Mejorados/nubes_colegio.png" id="2_tihyl"]
-[ext_resource type="Texture2D" uid="uid://bq0h0ga1v1xvn" path="res://assets/fondos/nivel2/2_1_camino_colegio/Mejorados/colegio.png" id="3_xiv8x"]
-[ext_resource type="Texture2D" uid="uid://b5uem46ox6l3n" path="res://assets/fondos/nivel2/2_1_camino_colegio/Mejorados/arboles.png" id="4_5xidp"]
+[ext_resource type="Texture2D" uid="uid://ebx0cvm567dy" path="res://assets/fondos/nivel2/2_1_camino_colegio/02_nubes.png" id="2_tihyl"]
+[ext_resource type="Texture2D" uid="uid://cmclalxxg5lm2" path="res://assets/fondos/nivel2/2_1_camino_colegio/01_cielo.png" id="3_ovuh6"]
+[ext_resource type="Texture2D" uid="uid://bq0h0ga1v1xvn" path="res://assets/fondos/nivel2/2_1_camino_colegio/05_colegio.png" id="3_xiv8x"]
+[ext_resource type="Texture2D" uid="uid://2gl6yvonx6o7" path="res://assets/fondos/nivel2/2_1_camino_colegio/06_muro.png" id="4_48abp"]
+[ext_resource type="Texture2D" uid="uid://xxjl844d3axi" path="res://assets/fondos/nivel2/2_1_camino_colegio/03_barrios_lejanos.png" id="4_u8etp"]
 [ext_resource type="PackedScene" uid="uid://dlm4wrtii4xe1" path="res://escenas/laia.tscn" id="4_xb355"]
 [ext_resource type="TileSet" uid="uid://bhyw26gnrdko" path="res://assets/tilesets/tileset.tres" id="5_brifi"]
 [ext_resource type="PackedScene" uid="uid://de1fnqgpo8ygy" path="res://escenas/enara.tscn" id="5_kksau"]
+[ext_resource type="Texture2D" uid="uid://qvwshu0ixkkj" path="res://assets/fondos/nivel2/2_1_camino_colegio/04_barrio_cercano.png" id="5_ma17m"]
 [ext_resource type="PackedScene" uid="uid://dg0q8xdvolrdg" path="res://escenas/hud.tscn" id="5_tihyl"]
 [ext_resource type="PackedScene" uid="uid://bkx3gm3e5pf11" path="res://escenas/pausa.tscn" id="6_agih7"]
 [ext_resource type="PackedScene" uid="uid://dm0cxqoxpscql" path="res://escenas/enemigo_volador.tscn" id="6_xb355"]
@@ -15,9 +18,12 @@
 [ext_resource type="PackedScene" uid="uid://ck0oyj2ljlx48" path="res://escenas/enemigo_centinela.tscn" id="10_agih7"]
 [ext_resource type="PackedScene" uid="uid://d4cdie42840ym" path="res://escenas/mecanicas/caja.tscn" id="13_dc5gy"]
 [ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="14_tihyl"]
-[ext_resource type="Texture2D" uid="uid://bo0uo103dfld3" path="res://assets/mecanicas/caja_madera.png" id="16_5xidp"]
+[ext_resource type="Texture2D" uid="uid://bo0uo103dfld3" path="res://assets/mecanicas/cajas/caja_madera.png" id="16_5xidp"]
 [ext_resource type="PackedScene" uid="uid://73h0e1fmrawe" path="res://escenas/mecanicas/pocion.tscn" id="17_2ok1e"]
 [ext_resource type="PackedScene" uid="uid://febk7wv7rm4n" path="res://escenas/mecanicas/meta.tscn" id="18_48abp"]
+[ext_resource type="AudioStream" uid="uid://bdfolqkxbgtvi" path="res://assets/sonido/efectos/subir_cadenas.wav" id="50_subir_cadenas"]
+[ext_resource type="AudioStream" uid="uid://gmrejm1s4ixh" path="res://assets/sonido/efectos/bajar_cadenas.wav" id="50_bajar_cadenas"]
+[ext_resource type="AudioStream" uid="uid://d1faixjihbgt7" path="res://assets/musica/nivel_2_1.ogg" id="musica"]
 
 [sub_resource type="Gradient" id="Gradient_2ok1e"]
 offsets = PackedFloat32Array(0, 0.0021008404, 0.46218488, 1)
@@ -39,21 +45,22 @@ size = Vector2(10, 360)
 
 [node name="Node2D" type="Node2D" unique_id=886577951]
 script = ExtResource("1_0qpyy")
+musica = ExtResource("musica")
 siguiente = "uid://b1rvpe8hihhgv"
 
 [node name="Fondos" type="Node2D" parent="." unique_id=862806088]
 
-[node name="colegio" type="Parallax2D" parent="Fondos" unique_id=395676787]
-scroll_scale = Vector2(0.5, 1)
-repeat_size = Vector2(1086, 0)
+[node name="cielo" type="Parallax2D" parent="Fondos" unique_id=1280225936]
+scroll_scale = Vector2(0, 1)
+repeat_size = Vector2(1085, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Fondos/colegio" unique_id=1368064189]
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/cielo" unique_id=972046190]
 scale = Vector2(0.333, 0.333)
-texture = ExtResource("3_xiv8x")
+texture = ExtResource("3_ovuh6")
 centered = false
 
 [node name="nubes" type="Parallax2D" parent="Fondos" unique_id=1198618041]
-scroll_scale = Vector2(0.3, 1)
+scroll_scale = Vector2(0.15, 1)
 repeat_size = Vector2(1086, 0)
 autoscroll = Vector2(-6, 0)
 
@@ -63,14 +70,43 @@ scale = Vector2(0.333, 0.333)
 texture = ExtResource("2_tihyl")
 centered = false
 
-[node name="arboles" type="Parallax2D" parent="Fondos" unique_id=497454636]
-scroll_scale = Vector2(0.8, 1)
-repeat_size = Vector2(1086, 0)
+[node name="edificios" type="Parallax2D" parent="Fondos" unique_id=949706524]
+scroll_scale = Vector2(0.3, 1)
+scroll_offset = Vector2(0, -24)
+repeat_size = Vector2(1080, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Fondos/arboles" unique_id=1299175922]
-texture_filter = 4
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/edificios" unique_id=143157646]
 scale = Vector2(0.333, 0.333)
-texture = ExtResource("4_5xidp")
+texture = ExtResource("4_u8etp")
+centered = false
+
+[node name="manzanas" type="Parallax2D" parent="Fondos" unique_id=131408495]
+scroll_scale = Vector2(0.4, 1)
+scroll_offset = Vector2(0, -16)
+repeat_size = Vector2(1438, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/manzanas" unique_id=48737760]
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("5_ma17m")
+centered = false
+
+[node name="colegio" type="Parallax2D" parent="Fondos" unique_id=395676787]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(1356, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/colegio" unique_id=1368064189]
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("3_xiv8x")
+centered = false
+
+[node name="muros" type="Parallax2D" parent="Fondos" unique_id=497454636]
+scroll_offset = Vector2(80, 0)
+repeat_size = Vector2(1631, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/muros" unique_id=1299175922]
+texture_filter = 4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_48abp")
 centered = false
 
 [node name="HUD" parent="." unique_id=1315079986 instance=ExtResource("5_tihyl")]
@@ -89,10 +125,22 @@ scale = Vector2(0.5, 0.5)
 tile_map_data = PackedByteArray("AAATAAwAAAAIAAQAAAAUAAwAAAAIAAQAAAAVAAwAAAAIAAQAAAAVAA0AAAAIAAQAAAAUAA0AAAAIAAQAAAATAA0AAAAIAAQAAAA=")
 tile_set = ExtResource("5_brifi")
 
+[node name="SonidoSubir" type="AudioStreamPlayer" parent="cadenas" unique_id=1638713845]
+stream = ExtResource("50_subir_cadenas")
+volume_db = -17.0
+
 [node name="cadenas2" type="TileMapLayer" parent="." unique_id=730835287]
 scale = Vector2(0.5, 0.5)
 tile_map_data = PackedByteArray("AAA3AAsAAAAIAAQAAAA3AAwAAAAIAAQAAAA3AA0AAAAIAAQAAAA3AAoAAAAIAAQAAAA3AAkAAAAIAAQAAAA3AAgAAAAIAAQAAAA=")
 tile_set = ExtResource("5_brifi")
+
+[node name="SonidoBajar" type="AudioStreamPlayer" parent="cadenas2" unique_id=1638714291]
+stream = ExtResource("50_bajar_cadenas")
+volume_db = -18.0
+
+[node name="SonidoSubir" type="AudioStreamPlayer" parent="cadenas2" unique_id=1638713846]
+stream = ExtResource("50_subir_cadenas")
+volume_db = -17.0
 
 [node name="agujero2" type="TextureRect" parent="." unique_id=518960281]
 texture_filter = 1
@@ -110,13 +158,13 @@ tile_map_data = PackedByteArray("AAABAA4AAAANAAgAAAACAA4AAAANAAgAAAADAA4AAAAGABE
 tile_set = ExtResource("5_brifi")
 
 [node name="laia" parent="." unique_id=1882728851 instance=ExtResource("4_xb355")]
-position = Vector2(17, 310)
+position = Vector2(17, 313)
 
 [node name="Camera2D" parent="laia" index="3" unique_id=512137502]
 limit_right = 1440
 
 [node name="enara" parent="." unique_id=1322479456 instance=ExtResource("5_kksau")]
-position = Vector2(51, 310)
+position = Vector2(51, 313)
 
 [node name="Camera2D" parent="enara" index="3" unique_id=1765175028]
 limit_right = 1440

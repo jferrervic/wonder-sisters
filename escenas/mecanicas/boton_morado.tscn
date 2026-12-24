@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cktb6iyh0as12"]
+
+[ext_resource type="Script" uid="uid://bvfk1fcufjcal" path="res://scripts/boton_morado.gd" id="1_giowd"]
+[ext_resource type="Texture2D" uid="uid://b5qbmefio3q6b" path="res://assets/mecanicas/botones/morado_pulsado.png" id="2_iacxf"]
+[ext_resource type="Texture2D" uid="uid://uensgl4ikdjg" path="res://assets/mecanicas/botones/morado_sin_pulsar.png" id="3_53f8i"]
+[ext_resource type="AudioStream" uid="uid://d4my0c3txb7hu" path="res://assets/sonido/efectos/boton_suelo.wav" id="4_sonido"]
+[ext_resource type="PackedScene" uid="uid://ilw8q5b3gccd" path="res://escenas/mecanicas/flecha.tscn" id="5_flecha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(20, 8)
+
+[node name="boton" type="Area2D" unique_id=1026196771]
+collision_layer = 0
+collision_mask = 7
+script = ExtResource("1_giowd")
+dibujo_pulsado = ExtResource("2_iacxf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2062149436]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_53f8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=516546320]
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="SonidoBoton" type="AudioStreamPlayer" parent="." unique_id=1328019764]
+stream = ExtResource("4_sonido")
+volume_db = -17.0
+
+[node name="Flecha" parent="." unique_id=1498755400 instance=ExtResource("5_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -10)
+scale = Vector2(0.6, 0.6)

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cx48ijluflw8k"]
+
+[ext_resource type="SpriteFrames" path="res://assets/animaciones/piedra_dragon.tres" id="1_6866u"]
+[ext_resource type="Script" uid="uid://cw7y8vsroqba2" path="res://scripts/bloque_mina.gd" id="1_dsn88"]
+[ext_resource type="AudioStream" uid="uid://bvvlc60uhuye8" path="res://assets/sonido/efectos/picazo_1.wav" id="3_picazo_1"]
+[ext_resource type="AudioStream" uid="uid://dnyrk1vcxx2el" path="res://assets/sonido/efectos/picazo_2.wav" id="4_picazo_2"]
+[ext_resource type="AudioStream" uid="uid://v1gp71xtsx6a" path="res://assets/sonido/efectos/picazo_3.wav" id="5_picazo_3"]
+[ext_resource type="AudioStream" uid="uid://bkvvwex5xef1i" path="res://assets/sonido/efectos/rotura_piedra.wav" id="6_rotura_piedra"]
+[ext_resource type="AudioStream" uid="uid://d12ux8ba62enb" path="res://assets/sonido/efectos/dragon_rugido.wav" id="7_dragon_rugido"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(96, 100)
+
+[node name="BloqueMina" type="StaticBody2D" unique_id=322376307]
+script = ExtResource("1_dsn88")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1699904389]
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("1_6866u")
+animation = &"intacta"
+offset = Vector2(0, -252)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1499374875]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="SonidoPicazo1" type="AudioStreamPlayer" parent="." unique_id=1627531205]
+stream = ExtResource("3_picazo_1")
+volume_db = -18.0
+
+[node name="SonidoPicazo2" type="AudioStreamPlayer" parent="." unique_id=1627531206]
+stream = ExtResource("4_picazo_2")
+volume_db = -18.0
+
+[node name="SonidoPicazo3" type="AudioStreamPlayer" parent="." unique_id=1627531207]
+stream = ExtResource("5_picazo_3")
+volume_db = -18.0
+
+[node name="SonidoRotura" type="AudioStreamPlayer" parent="." unique_id=1627531208]
+stream = ExtResource("6_rotura_piedra")
+volume_db = -17.0
+
+[node name="SonidoRugido" type="AudioStreamPlayer" parent="." unique_id=1627531209]
+stream = ExtResource("7_dragon_rugido")
+volume_db = -17.0

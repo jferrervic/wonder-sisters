@@ -2,7 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://btiewtre7p12y" path="res://escenas/viñeta.tscn" id="1_pd0hs"]
 [ext_resource type="Texture2D" uid="uid://dq5lie6jfnbb7" path="res://assets/viñetas/nivel1_5.png" id="2_503kp"]
+[ext_resource type="AudioStream" uid="uid://v2afs37jbw2l" path="res://assets/musica/nivel_1_3.ogg" id="musica"]
 
 [node name="viñeta" unique_id=2098455467 instance=ExtResource("1_pd0hs")]
+musica = ExtResource("musica")
 imagenes = Array[Texture2D]([ExtResource("2_503kp")])
 siguiente = "uid://mtqcc6tro4tv"

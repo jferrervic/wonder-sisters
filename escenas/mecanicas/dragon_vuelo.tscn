@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c13vem0ih47ha"]
+
+[ext_resource type="SpriteFrames" path="res://assets/animaciones/dragon_vuelo.tres" id="1_cg1cp"]
+[ext_resource type="Script" uid="uid://dmu7brs3s3l2w" path="res://scripts/dragon_vuelo.gd" id="1_hcii3"]
+[ext_resource type="AudioStream" uid="uid://qvxcy37fkogx" path="res://assets/sonido/efectos/bola_fuego.wav" id="3_bola_fuego"]
+[ext_resource type="AudioStream" uid="uid://bhtmw8wur6ksv" path="res://assets/sonido/efectos/dragon_herida_vuelo.wav" id="4_dragon_herida_vuelo"]
+[ext_resource type="SpriteFrames" uid="uid://q2ymnrrr5ufv" path="res://assets/animaciones/ayudas.tres" id="17_ayudas"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(70, 30)
+
+[node name="DragonVuelo" type="CharacterBody2D" unique_id=1093761402]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_hcii3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1439928714]
+scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("1_cg1cp")
+animation = &"volar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1327859933]
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="Boca" type="Marker2D" parent="." unique_id=256580529]
+position = Vector2(53, 0)
+
+[node name="SonidoFuego" type="AudioStreamPlayer" parent="." unique_id=1627531211]
+stream = ExtResource("3_bola_fuego")
+volume_db = -17.0
+
+[node name="SonidoHerida" type="AudioStreamPlayer" parent="." unique_id=1627531212]
+stream = ExtResource("4_dragon_herida_vuelo")
+volume_db = -16.0
+
+[node name="AyudaDisparo" type="AnimatedSprite2D" parent="." unique_id=1275902021]
+visible = false
+z_index = 3
+position = Vector2(0, -75)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("17_ayudas")
+animation = &"disparar"
+autoplay = "disparar"

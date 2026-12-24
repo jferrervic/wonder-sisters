@@ -32,6 +32,7 @@ func al_entrar(cuerpo: Node2D) -> void:
 		# NOTA: El z_index ya no se cambia aqui porque hermana.gd lo pone en cada fotograma
 		# (para que la que se maneja pase por delante) y lo pisaba. Ahora solo se avisa a la hermana.
 		cuerpo.en_baba = true
+		$SonidoBaba.play()   # Burbujas al entrar en la baba.
 	elif cuerpo is RigidBody2D:
 		cuerpo.set_deferred("freeze", true)
 		# Se coloca asomando por encima de la superficie, como flotando.

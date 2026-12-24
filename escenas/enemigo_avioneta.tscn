@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/animaciones/avioneta.tres" id="2_0f4dg"]
+[ext_resource type="AudioStream" uid="uid://xwgueyscq30a" path="res://assets/sonido/efectos/avioneta_derrotada.wav" id="4_golpe"]
+
+[sub_resource type="GDScript" id="GDScript_avioneta"]
+script/source = "extends \"res://scripts/enemigo_volador.gd\"
+
+func _ready() -> void:
+    super._ready()
+    lado = -1
+
+func _physics_process(delta: float) -> void:
+    if muerto:
+        return
+    # Cruza el nivel de vuelo de derecha a izquierda.
+    position.x += lado * velocidad * delta
+    tiempo += delta
+    position.y = inicio.y + sin(tiempo * 3.0) * onda
+
+func _al_salir_de_pantalla() -> void:
+    if not muerto:
+        queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(24, 27)
+
+[node name="EnemigoAvioneta" type="Area2D"]
+collision_mask = 6
+script = SubResource("GDScript_avioneta")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -21.6)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("2_0f4dg")
+animation = &"volar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16.5)
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-30, -44.4, 60, 45.6)
+
+[node name="SonidoGolpe" type="AudioStreamPlayer" parent="." unique_id=1461930817]
+stream = ExtResource("4_golpe")
+volume_db = -16.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_al_salir_de_pantalla"]
+

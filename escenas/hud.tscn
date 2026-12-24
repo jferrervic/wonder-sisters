@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://gsocfhd46qsi" path="res://assets/hud/retrato_laia.png" id="2_hrvm2"]
 [ext_resource type="Texture2D" uid="uid://8dxnni77c46e" path="res://assets/hud/retrato_enara.png" id="3_8qmdo"]
 [ext_resource type="Texture2D" uid="uid://d38jjgfw588k3" path="res://assets/hud/corazon_vacio.png" id="3_xuv2i"]
+[ext_resource type="Texture2D" uid="uid://b27f408s0qr0r" path="res://assets/hud/marco_corazones_5.png" id="5_8ppq8"]
 [ext_resource type="Texture2D" uid="uid://bnn73b0y5ykdj" path="res://assets/hud/corazon_lleno.png" id="5_dda1n"]
 [ext_resource type="Texture2D" uid="uid://17lt7wkpg8on" path="res://assets/hud/marco_pin.png" id="8_aapq4"]
 [ext_resource type="Texture2D" uid="uid://bvpjr4tgqkxjy" path="res://assets/items/contador_comida.png" id="9_hklxo"]
@@ -15,6 +16,8 @@
 script = ExtResource("1_dda1n")
 lleno = ExtResource("5_dda1n")
 vacio = ExtResource("3_xuv2i")
+marco_3 = ExtResource("2_8qmdo")
+marco_5 = ExtResource("5_8ppq8")
 
 [node name="hud_8" type="Sprite2D" parent="." unique_id=2002464137]
 position = Vector2(3.8, 3.8)
@@ -54,6 +57,18 @@ centered = false
 
 [node name="corazon3" type="Sprite2D" parent="." unique_id=1220169528]
 position = Vector2(140, 29)
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("5_dda1n")
+centered = false
+
+[node name="corazon4" type="Sprite2D" parent="." unique_id=1073711415]
+position = Vector2(169, 29)
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("5_dda1n")
+centered = false
+
+[node name="corazon5" type="Sprite2D" parent="." unique_id=50339997]
+position = Vector2(198, 29)
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("5_dda1n")
 centered = false

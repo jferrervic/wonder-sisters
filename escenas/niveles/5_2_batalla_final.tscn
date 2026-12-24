@@ -1,0 +1,270 @@
+[gd_scene format=4 uid="uid://c0c4pmmn0hftj"]
+
+[ext_resource type="Script" uid="uid://d3m18qfgeg4qk" path="res://scripts/nivel.gd" id="1_ouadb"]
+[ext_resource type="PackedScene" uid="uid://dg0q8xdvolrdg" path="res://escenas/hud.tscn" id="2_qxrts"]
+[ext_resource type="Texture2D" uid="uid://1lsuxklxrmqp" path="res://assets/fondos/nivel5/5_2_batalla_final/01_cielo.png" id="3_ouadb"]
+[ext_resource type="Texture2D" uid="uid://jq4va8pgtxeo" path="res://assets/fondos/nivel5/5_2_batalla_final/02_nubes_pelusas.png" id="4_ouadb"]
+[ext_resource type="Texture2D" uid="uid://d02dnoejohv50" path="res://assets/fondos/nivel5/5_2_batalla_final/03_estudio.png" id="5_qxrts"]
+[ext_resource type="TileSet" uid="uid://bhyw26gnrdko" path="res://assets/tilesets/tileset.tres" id="6_xct2h"]
+[ext_resource type="PackedScene" uid="uid://febk7wv7rm4n" path="res://escenas/mecanicas/meta.tscn" id="7_q0k1u"]
+[ext_resource type="PackedScene" uid="uid://dlm4wrtii4xe1" path="res://escenas/laia.tscn" id="8_affio"]
+[ext_resource type="PackedScene" uid="uid://de1fnqgpo8ygy" path="res://escenas/enara.tscn" id="9_a0jrw"]
+[ext_resource type="PackedScene" uid="uid://bkx3gm3e5pf11" path="res://escenas/pausa.tscn" id="10_wo3j2"]
+[ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="11_2es5c"]
+[ext_resource type="PackedScene" uid="uid://73h0e1fmrawe" path="res://escenas/mecanicas/pocion.tscn" id="12_vyu12"]
+[ext_resource type="Texture2D" uid="uid://c6r3ne4rsu2sg" path="res://assets/fondos/nivel5/5_2_batalla_final/04_pilares.png" id="13_qxrts"]
+[ext_resource type="PackedScene" uid="uid://bjb6jeq3g28c2" path="res://escenas/padre.tscn" id="14_rg2k3"]
+[ext_resource type="PackedScene" uid="uid://d03578lmir56a" path="res://escenas/mecanicas/notas.tscn" id="15_mnhfi"]
+[ext_resource type="PackedScene" uid="uid://dfoe7y6iicpau" path="res://escenas/enemigo_pelusa_roja.tscn" id="16_xct2h"]
+[ext_resource type="PackedScene" uid="uid://ilw8q5b3gccd" path="res://escenas/mecanicas/flecha.tscn" id="17_flecha"]
+[ext_resource type="AudioStream" uid="uid://gmrejm1s4ixh" path="res://assets/sonido/efectos/bajar_cadenas.wav" id="50_bajar_cadenas"]
+[ext_resource type="AudioStream" uid="uid://bdfolqkxbgtvi" path="res://assets/sonido/efectos/subir_cadenas.wav" id="50_subir_cadenas"]
+[ext_resource type="AudioStream" uid="uid://dfwnkspai26yy" path="res://assets/musica/nivel_5_2.ogg" id="musica"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(1440, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jouii"]
+size = Vector2(10, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sexnx"]
+size = Vector2(10, 360)
+
+[node name="Node2D" type="Node2D" unique_id=886577951]
+script = ExtResource("1_ouadb")
+musica = ExtResource("musica")
+siguiente = "uid://dsgpwh60c813y"
+
+[node name="HUD" parent="." unique_id=1315079986 instance=ExtResource("2_qxrts")]
+
+[node name="Fondos" type="Node2D" parent="." unique_id=862806088]
+
+[node name="cielo" type="Parallax2D" parent="Fondos" unique_id=563528039]
+scroll_scale = Vector2(0.3, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/cielo" unique_id=1373092065]
+texture_filter = 4
+position = Vector2(-27, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ouadb")
+centered = false
+
+[node name="nubes" type="Parallax2D" parent="Fondos" unique_id=445773220]
+scroll_scale = Vector2(0.45, 1)
+repeat_size = Vector2(1080, 0)
+autoscroll = Vector2(-10, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/nubes" unique_id=767976912]
+texture_filter = 4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ouadb")
+centered = false
+
+[node name="estudio" type="Parallax2D" parent="Fondos" unique_id=921291200]
+
+[node name="Sprite2D" type="Sprite2D" parent="Fondos/estudio" unique_id=1060567632]
+texture_filter = 4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_qxrts")
+centered = false
+
+[node name="Suelo" type="TileMapLayer" parent="." unique_id=1547394126 groups=["Suelo"]]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAABAA4AAgABAAAAAAACAA4AAgABAAAAAAADAA4AAgABAAAAAAAEAA4AAgABAAAAAAAFAA4AAgABAAAAAAAGAA4AAgABAAAAAAAHAA4AAgABAAAAAAAqAA4AAgABAAAAAAArAA4AAgABAAAAAAAsAA4AAgABAAAAAAAAAA4AAgABAAAAAAD//w4AAgABAAAAAAAIAA4AAgABAAAAAAAJAA4AAgABAAAAAAAKAA4AAgABAAAAAAALAA4AAgABAAAAAAAMAA4AAgABAAAAAAANAA4AAgABAAAAAAAOAA4AAgABAAAAAAAPAA4AAgABAAAAAAAQAA4AAgABAAAAAAARAA4AAgABAAAAAAASAA4AAgABAAAAAAATAA4AAgABAAAAAAAUAA4AAgABAAAAAAAVAA4AAgABAAAAAAAWAA4AAgABAAAAAAAXAA4AAgABAAAAAAAYAA4AAgABAAAAAAAZAA4AAgABAAAAAAAaAA4AAgABAAAAAAAbAA4AAgABAAAAAAAcAA4AAgABAAAAAAAdAA4AAgABAAAAAAAeAA4AAgABAAAAAAAfAA4AAgABAAAAAAAgAA4AAgABAAAAAAAhAA4AAgABAAAAAAAiAA4AAgABAAAAAAAjAA4AAgABAAAAAAAkAA4AAgABAAAAAAAlAA4AAgABAAAAAAAmAA4AAgABAAAAAAAnAA4AAgABAAAAAAAoAA4AAgABAAAAAAApAA4AAgABAAAAAAAtAA4AAgABAAAAAAAuAA4AAgABAAAAAAAvAA4AAgABAAAAAAAAAAEAAgABAAEAAAAAAA0AAgABAAEAAAAAAAwAAgABAAAAAAAAAAsAAgABAAEAAAAAAAoAAgABAAEAAAAAAAkAAgABAAEAAAAAAAgAAgABAAEAAAAAAAcAAgABAAEAAAAAAAYAAgABAAEAAAAAAAUAAgABAAEAAAAAAAQAAgABAAEAAAAAAAMAAgABAAEAAAAAAAIAAgABAAEAAAAAAAAAAgABAAEAAAAMAAwAAgACAAAAAAAMAA0AAgACAAEAAAALAAwAAgABAAAAAAALAA0AAgABAAEAAAAKAAwAAgABAAAAAAAKAA0AAgABAAEAAAAJAAwAAgABAAAAAAAJAA0AAgABAAEAAAAIAAwAAgABAAAAAAAIAA0AAgABAAEAAAAHAAwAAgABAAAAAAAHAA0AAgABAAEAAAAGAAwAAgABAAAAAAAGAA0AAgABAAEAAAAFAAwAAgABAAAAAAAFAA0AAgABAAEAAAAEAA0AAgABAAEAAAADAA0AAgABAAEAAAACAA0AAgABAAEAAAACAAwAAgABAAAAAAADAAwAAgABAAAAAAAEAAwAAgABAAAAAAABAAwAAgABAAAAAAABAA0AAgABAAEAAAD//wwAAgABAAAAAAD//w0AAgABAAEAAAA=")
+tile_set = ExtResource("6_xct2h")
+
+[node name="Cadenas" type="TileMapLayer" parent="." unique_id=417051160]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAARAAEAAgAIAAAAAAARAAIAAgAIAAEAAAARAAMAAgAIAAIAAAAbAAEAAgAIAAAAAAAbAAIAAgAIAAEAAAAbAAMAAgAIAAIAAAA=")
+enabled = false
+tile_set = ExtResource("6_xct2h")
+
+[node name="SonidoBajar" type="AudioStreamPlayer" parent="Cadenas" unique_id=1638714306]
+stream = ExtResource("50_bajar_cadenas")
+volume_db = -18.0
+
+[node name="SonidoSubir" type="AudioStreamPlayer" parent="Cadenas" unique_id=1638713852]
+stream = ExtResource("50_subir_cadenas")
+volume_db = -17.0
+
+[node name="Plataformas" type="TileMapLayer" parent="." unique_id=1834338830]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAArAAEAAgAAAAEAAAArAAIAAgAAAAEAAAArAAMAAgAAAAEAAAArAAQAAgAAAAEAAAArAAUAAgAAAAEAAAArAAYAAgAAAAEAAAArAAcAAgAAAAEAAAArAAgAAgAAAAEAAAArAAkAAgAAAAEAAAArAAoAAgAAAAEAAAArAAsAAgAAAAEAAAArAAwAAgAAAAEAAAArAA0AAgAAAAEAAAABAA0AAgACAAEAAAABAAwAAgACAAEAAAABAAsAAgACAAEAAAABAAoAAgACAAEAAAABAAkAAgACAAEAAAABAAgAAgACAAEAAAABAAcAAgACAAEAAAABAAYAAgACAAEAAAABAAUAAgACAAEAAAABAAQAAgACAAEAAAABAAMAAgACAAEAAAABAAIAAgACAAEAAAABAAEAAgACAAEAAAAsAA0AAgABAAEAAAAsAAwAAgABAAEAAAAsAAsAAgABAAEAAAAsAAoAAgABAAEAAAAsAAkAAgABAAEAAAAsAAgAAgABAAEAAAAsAAcAAgABAAEAAAAsAAYAAgABAAEAAAAsAAIAAgABAAEAAAAsAAMAAgABAAEAAAAsAAQAAgABAAEAAAAsAAUAAgABAAEAAAAsAAEAAgABAAEAAAAAAAEAAgABAAEAAAAAAA0AAgABAAEAAAAAAAwAAgABAAEAAAAAAAsAAgABAAEAAAAAAAoAAgABAAEAAAAAAAkAAgABAAEAAAAAAAgAAgABAAEAAAAAAAcAAgABAAEAAAAAAAYAAgABAAEAAAAAAAUAAgABAAEAAAAAAAQAAgABAAEAAAAAAAMAAgABAAEAAAAAAAIAAgABAAEAAAABAAAAAgACAAEAAAABAP//AgACAAEAAAAAAAAAAgABAAEAAAAAAP//AgABAAEAAAArAAAAAgAAAAEAAAArAP//AgAAAAEAAAAsAAAAAgABAAEAAAAsAP//AgABAAEAAAANAAoAAgAEAAMAAAAOAAoAAgAFAAMAAAAPAAoAAgAGAAMAAAAQAAoAAgAGAAMAAAARAAoAAgAHAAMAAAAKAAgAAgAEAAMAAAALAAgAAgAHAAMAAAAJAAYAAgAEAAMAAAAKAAYAAgAHAAMAAAAJAAQAAgAEAAMAAAAKAAQAAgAHAAMAAAAbAAAAAgAAAAMAAAAbAAQAAgAAAAAAAAAbAAUAAgAAAAIAAAAcAAAAAgABAAMAAAAcAAQAAgABAAAAAAAcAAUAAgABAAIAAAAdAAQAAgABAAAAAAAdAAUAAgABAAIAAAAeAAQAAgABAAAAAAAeAAUAAgABAAIAAAAfAAQAAgABAAAAAAAfAAUAAgABAAIAAAAOAAQAAgABAAAAAAAOAAUAAgABAAIAAAAPAAQAAgABAAAAAAAPAAUAAgABAAIAAAAQAAAAAgABAAMAAAAQAAQAAgABAAAAAAAQAAUAAgABAAIAAAARAAAAAgACAAMAAAARAAQAAgACAAAAAAARAAUAAgACAAIAAAAhAAQAAgAEAAMAAAAhAAYAAgAEAAMAAAAhAAgAAgAEAAMAAAAhAAoAAgAEAAMAAAAhAAwAAgAEAAMAAAAiAAQAAgAFAAMAAAAiAAYAAgAFAAMAAAAiAAgAAgAFAAMAAAAiAAoAAgAFAAMAAAAiAAwAAgAFAAMAAAAjAAQAAgAGAAMAAAAjAAYAAgAGAAMAAAAjAAgAAgAGAAMAAAAjAAoAAgAGAAMAAAAjAAwAAgAGAAMAAAAnAAMAAgAEAAMAAAAnAAUAAgAEAAMAAAAnAAcAAgAEAAMAAAAnAAkAAgAEAAMAAAAnAAsAAgAEAAMAAAAnAA0AAgAEAAMAAAAoAAMAAgAFAAMAAAAoAAUAAgAFAAMAAAAoAAcAAgAFAAMAAAAoAAkAAgAFAAMAAAAoAAsAAgAFAAMAAAAoAA0AAgAFAAMAAAApAAMAAgAGAAMAAAApAAUAAgAGAAMAAAApAAcAAgAGAAMAAAApAAkAAgAGAAMAAAApAAsAAgAGAAMAAAApAA0AAgAGAAMAAAAdAAAAAgABAAMAAAANAAQAAgABAAAAAAANAAUAAgABAAIAAAAPAAAAAgABAAMAAAAgAAQAAgACAAAAAAAgAAYAAgADAAEAAAAgAAgAAgADAAEAAAAgAAoAAgADAAEAAAAgAAwAAgADAAIAAAAeAAAAAgACAAMAAAAgAAUAAgACAAIAAAAgAAcAAgADAAEAAAAgAAkAAgADAAEAAAAgAAsAAgADAAEAAAAkAAQAAgAHAAMAAAAkAAYAAgAHAAMAAAAkAAgAAgAHAAMAAAAkAAoAAgAHAAMAAAAkAAwAAgAHAAMAAAAqAAMAAgAHAAMAAAAqAAUAAgAHAAMAAAAqAAcAAgAHAAMAAAAqAAkAAgAHAAMAAAAqAAsAAgAHAAMAAAAqAA0AAgAHAAMAAAAMAAQAAgAAAAAAAAAMAAUAAgAAAAIAAAAOAAAAAgAAAAMAAAASAAUAAgAAAAMAAAATAAUAAgABAAMAAAAUAAUAAgABAAMAAAAVAAUAAgABAAMAAAAWAAUAAgABAAMAAAAXAAUAAgABAAMAAAAYAAUAAgABAAMAAAAZAAUAAgABAAMAAAAaAAUAAgACAAMAAAA=")
+tile_set = ExtResource("6_xct2h")
+
+[node name="Meta" parent="." unique_id=601953547 instance=ExtResource("7_q0k1u")]
+position = Vector2(1846, 337)
+
+[node name="Padre" parent="." unique_id=204545345 node_paths=PackedStringArray("cadenas", "laia", "enara", "notas", "pelusas") instance=ExtResource("14_rg2k3")]
+position = Vector2(536, 121)
+cadenas = NodePath("../Cadenas")
+laia = NodePath("../laia")
+enara = NodePath("../enara")
+notas = NodePath("../Notas")
+pelusas = NodePath("../Pelusas")
+
+[node name="laia" parent="." unique_id=1882728851 instance=ExtResource("8_affio")]
+position = Vector2(159, 265)
+
+[node name="Camera2D" parent="laia" index="3" unique_id=512137502]
+limit_right = 1080
+
+[node name="enara" parent="." unique_id=1322479456 instance=ExtResource("9_a0jrw")]
+position = Vector2(219, 265)
+
+[node name="Camera2D" parent="enara" index="3" unique_id=1765175028]
+limit_right = 1080
+
+[node name="suelo" type="StaticBody2D" parent="." unique_id=177796030]
+visible = false
+position = Vector2(720, 349)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="suelo" unique_id=1336915179]
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="ColorRect" type="ColorRect" parent="suelo" unique_id=1644653441]
+offset_left = -720.0
+offset_top = -10.0
+offset_right = 720.0
+offset_bottom = 10.0
+
+[node name="Pausa" parent="." unique_id=23788049 instance=ExtResource("10_wo3j2")]
+visible = false
+
+[node name="ParedIzq" type="StaticBody2D" parent="." unique_id=1667748594]
+position = Vector2(19, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzq" unique_id=625583016]
+shape = SubResource("RectangleShape2D_jouii")
+
+[node name="ParedDer" type="StaticBody2D" parent="." unique_id=926944365]
+position = Vector2(1061, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDer" unique_id=894658416]
+shape = SubResource("RectangleShape2D_sexnx")
+
+[node name="Completado" type="CanvasLayer" parent="." unique_id=2097333003]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Completado" unique_id=1892132383]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Label" type="Label" parent="Completado" unique_id=1077215064]
+offset_top = 160.0
+offset_right = 640.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(1, 0.8392157, 0.3529412, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
+theme_override_colors/font_outline_color = Color(0.078431375, 0.11764706, 0.27450982, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("11_2es5c")
+theme_override_font_sizes/font_size = 38
+text = "¡NIVEL COMPLETADO!"
+horizontal_alignment = 1
+
+[node name="pocion" parent="." unique_id=494405804 instance=ExtResource("12_vyu12")]
+position = Vector2(987, 45)
+
+[node name="paredes" type="Sprite2D" parent="." unique_id=608177476]
+z_index = 10
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_qxrts")
+centered = false
+
+[node name="Notas" type="Node2D" parent="." unique_id=701290647]
+
+[node name="notas" parent="Notas" unique_id=1481308472 instance=ExtResource("15_mnhfi")]
+position = Vector2(358, 75)
+
+[node name="notas2" parent="Notas" unique_id=1138164154 instance=ExtResource("15_mnhfi")]
+position = Vector2(839, 174)
+
+[node name="notas3" parent="Notas" unique_id=2085610499 instance=ExtResource("15_mnhfi")]
+position = Vector2(262, 174)
+
+[node name="notas4" parent="Notas" unique_id=2139935839 instance=ExtResource("15_mnhfi")]
+position = Vector2(456, 197)
+
+[node name="notas5" parent="Notas" unique_id=1871510048 instance=ExtResource("15_mnhfi")]
+position = Vector2(714, 74)
+
+[node name="notas6" parent="Notas" unique_id=796211763 instance=ExtResource("15_mnhfi")]
+position = Vector2(331, 319)
+
+[node name="Pelusas" type="Node2D" parent="." unique_id=1000937279]
+
+[node name="EnemigoCentinela" parent="Pelusas" unique_id=279937684 instance=ExtResource("16_xct2h")]
+position = Vector2(417, 337)
+
+[node name="Flecha" parent="Pelusas/EnemigoCentinela" unique_id=1498755400 instance=ExtResource("17_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+
+[node name="EnemigoCentinela2" parent="Pelusas" unique_id=43470505 instance=ExtResource("16_xct2h")]
+position = Vector2(520, 337)
+
+[node name="Flecha" parent="Pelusas/EnemigoCentinela2" unique_id=1498755410 instance=ExtResource("17_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+
+[node name="EnemigoCentinela3" parent="Pelusas" unique_id=216710618 instance=ExtResource("16_xct2h")]
+position = Vector2(613, 337)
+
+[node name="Flecha" parent="Pelusas/EnemigoCentinela3" unique_id=1498755420 instance=ExtResource("17_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+
+[node name="EnemigoCentinela4" parent="Pelusas" unique_id=1676527519 instance=ExtResource("16_xct2h")]
+position = Vector2(704, 337)
+
+[node name="Flecha" parent="Pelusas/EnemigoCentinela4" unique_id=1498755430 instance=ExtResource("17_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+
+[node name="EnemigoCentinela5" parent="Pelusas" unique_id=818977762 instance=ExtResource("16_xct2h")]
+position = Vector2(774, 98)
+
+[node name="Flecha" parent="Pelusas/EnemigoCentinela5" unique_id=1498755440 instance=ExtResource("17_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+
+[node name="EnemigoCentinela6" parent="Pelusas" unique_id=1940286998 instance=ExtResource("16_xct2h")]
+position = Vector2(333, 241)
+
+[node name="Flecha" parent="Pelusas/EnemigoCentinela6" unique_id=1498755450 instance=ExtResource("17_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+
+[node name="EnemigoCentinela7" parent="Pelusas" unique_id=943144130 instance=ExtResource("16_xct2h")]
+position = Vector2(301, 97)
+
+[node name="Flecha" parent="Pelusas/EnemigoCentinela7" unique_id=1498755460 instance=ExtResource("17_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+
+[node name="pocion2" parent="." unique_id=911847540 instance=ExtResource("12_vyu12")]
+position = Vector2(745, 251)
+
+[connection signal="tocado" from="Padre" to="Padre" method="_bajar_barra"]
+
+[editable path="laia"]
+[editable path="enara"]

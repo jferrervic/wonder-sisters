@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://n8wq5bqpvh84"]
+
+[ext_resource type="Script" uid="uid://bvepghshvydcl" path="res://scripts/bola_fuego.gd" id="1_consh"]
+[ext_resource type="SpriteFrames" path="res://assets/animaciones/bola_fuego.tres" id="1_txebg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
+radius = 8.0
+
+[node name="BolaFuego" type="Area2D" unique_id=1802407802]
+collision_layer = 0
+script = ExtResource("1_consh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=525025202]
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("1_txebg")
+animation = &"fuego"
+autoplay = "fuego"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=756351777]
+position = Vector2(10, 0)
+shape = SubResource("CircleShape2D_1d5kb")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=395109653]

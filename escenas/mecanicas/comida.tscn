@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8rq8uq70u686" path="res://scripts/coger.gd" id="1_bk4wx"]
 [ext_resource type="Texture2D" uid="uid://n7p4i7wpr1pv" path="res://assets/items/platano.png" id="2_xr3nq"]
+[ext_resource type="AudioStream" uid="uid://bxwmgleg2f13p" path="res://assets/sonido/efectos/recoger_item.wav" id="3_item"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
 radius = 12.0
@@ -18,3 +19,7 @@ texture = ExtResource("2_xr3nq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719894406]
 shape = SubResource("CircleShape2D_1d5kb")
+
+[node name="SonidoItem" type="AudioStreamPlayer" parent="." unique_id=589706582]
+stream = ExtResource("3_item")
+volume_db = -16.0

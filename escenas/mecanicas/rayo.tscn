@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://d22l0d88i411"]
+
+[ext_resource type="Script" uid="uid://cbfohwyis1vv5" path="res://scripts/rayo.gd" id="1_86m7g"]
+[ext_resource type="SpriteFrames" path="res://assets/animaciones/rayo.tres" id="1_mngl4"]
+[ext_resource type="AudioStream" uid="uid://cvlpcbmrrkopw" path="res://assets/sonido/efectos/aviso_rayo.wav" id="3_aviso_rayo"]
+[ext_resource type="AudioStream" uid="uid://dkjnmfhharvdr" path="res://assets/sonido/efectos/trueno.wav" id="4_trueno"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(14, 360)
+
+[node name="Rayo" type="Area2D" unique_id=1095383822]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_86m7g")
+
+[node name="Dibujo" type="AnimatedSprite2D" parent="." unique_id=1757597489]
+texture_filter = 1
+position = Vector2(0, 180)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("1_mngl4")
+animation = &"aviso"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1663172555]
+position = Vector2(0, 180)
+shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="SonidoAviso" type="AudioStreamPlayer" parent="." unique_id=1627531213]
+stream = ExtResource("3_aviso_rayo")
+volume_db = -16.0
+
+[node name="SonidoTrueno" type="AudioStreamPlayer" parent="." unique_id=1627531214]
+stream = ExtResource("4_trueno")
+volume_db = -19.0
+
+[node name="EnPantalla" type="VisibleOnScreenNotifier2D" parent="." unique_id=1627531215]
+rect = Rect2(-7, 0, 14, 360)

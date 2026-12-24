@@ -1,5 +1,6 @@
 extends Control
 
+@export var musica: AudioStream
 @export var imagenes: Array[Texture2D]       # Array para todas las vieñtas que se veran en orden.
 @export_file("*.tscn") var siguiente := ""   # El nivel que toca.
 
@@ -7,6 +8,8 @@ var actual := 0
 var pasando := false   # Mientras hay un fundido no se puede pulsar.
 
 func _ready() -> void:
+	Musica.poner(musica)
+	$Controles.visible = not Ajustes.modo_grabacion   # Las teclas siguen funcionando.
 	$imagen.texture = imagenes[0]
 	fundido(0.0)   # Empieza en negro y aparece la primera viñeta.
 
@@ -17,6 +20,7 @@ func _input(event: InputEvent) -> void:
 	if pasando:
 		return
 	if event.is_action_pressed("pasar_viñeta"):
+		$SonidoPagina.play()   # Pasar la página durante el fundido.
 		actual += 1
 		await fundido(1.0)
 		if actual < imagenes.size():
@@ -34,4 +38,5 @@ func fundido(alfa: float) -> void:
 	var tween := create_tween()
 	tween.tween_property($negro, "modulate:a", alfa, 0.5)
 	await tween.finished
+	await get_tree().process_frame   # Para evitar el parpadeo entre la viñeta y el nivel.
 	pasando = false

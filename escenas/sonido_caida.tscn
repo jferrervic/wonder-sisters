@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://533r6pqw1w3h"]
+
+[ext_resource type="AudioStream" uid="uid://b50fdple5t5qr" path="res://assets/sonido/efectos/caida.wav" id="1_caida"]
+
+[node name="SonidoCaida" type="AudioStreamPlayer" unique_id=508659791]
+stream = ExtResource("1_caida")
+volume_db = -24.0

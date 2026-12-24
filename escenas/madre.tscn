@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bergur2r2xpy1"]
+
+[ext_resource type="Script" uid="uid://e3ek7m4h2svw" path="res://scripts/madre.gd" id="1_madre"]
+[ext_resource type="SpriteFrames" uid="uid://c5im2vnroa3hw" path="res://assets/animaciones/madre.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_madre"]
+size = Vector2(16, 56)
+
+[node name="Madre" type="CharacterBody2D" unique_id=866207379]
+collision_layer = 0
+script = ExtResource("1_madre")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1606584993]
+position = Vector2(0, -38)
+scale = Vector2(0.28, 0.28)
+sprite_frames = ExtResource("2_frames")
+animation = &"andar"
+autoplay = "quieta"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1019301686]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_madre")
+
+[node name="MiraDelante" type="RayCast2D" parent="." unique_id=657704412]
+position = Vector2(0, -8)
+target_position = Vector2(40, 0)
+collide_with_areas = true
+
+[node name="MiraSuelo" type="RayCast2D" parent="." unique_id=4738856]
+position = Vector2(14, -2)
+target_position = Vector2(0, 12)

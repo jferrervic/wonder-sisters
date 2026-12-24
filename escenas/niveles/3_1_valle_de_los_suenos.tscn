@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://vcwjcvdr5ha8"]
 
 [ext_resource type="Script" uid="uid://d3m18qfgeg4qk" path="res://scripts/nivel.gd" id="1_qjb1c"]
-[ext_resource type="Texture2D" uid="uid://dclcvx7hqlioc" path="res://assets/fondos/nivel3/3_1_valle_de_los_suenos/1 cielo rosa.png" id="2_itb8t"]
-[ext_resource type="Texture2D" uid="uid://cqqabflgyeaay" path="res://assets/fondos/nivel3/3_1_valle_de_los_suenos/2 nubes.png" id="3_84m7x"]
-[ext_resource type="Texture2D" uid="uid://boa06e0pxq4ye" path="res://assets/fondos/nivel3/3_1_valle_de_los_suenos/3 colinas lejanas.png" id="4_3p3em"]
+[ext_resource type="Texture2D" uid="uid://dclcvx7hqlioc" path="res://assets/fondos/nivel3/3_1_valle_de_los_suenos/01_cielo_rosa.png" id="2_itb8t"]
+[ext_resource type="Texture2D" uid="uid://cqqabflgyeaay" path="res://assets/fondos/nivel3/3_1_valle_de_los_suenos/02_nubes.png" id="3_84m7x"]
+[ext_resource type="Texture2D" uid="uid://boa06e0pxq4ye" path="res://assets/fondos/nivel3/3_1_valle_de_los_suenos/03_colinas_lejanas.png" id="4_3p3em"]
 [ext_resource type="PackedScene" uid="uid://dlm4wrtii4xe1" path="res://escenas/laia.tscn" id="4_p57q2"]
 [ext_resource type="PackedScene" uid="uid://de1fnqgpo8ygy" path="res://escenas/enara.tscn" id="5_3p3em"]
 [ext_resource type="TileSet" uid="uid://bhyw26gnrdko" path="res://assets/tilesets/tileset.tres" id="5_84m7x"]
@@ -17,15 +17,21 @@
 [ext_resource type="PackedScene" uid="uid://bi1e1xq0bhlfk" path="res://escenas/mecanicas/boton_verde.tscn" id="15_j8wux"]
 [ext_resource type="PackedScene" uid="uid://febk7wv7rm4n" path="res://escenas/mecanicas/meta.tscn" id="16_7k3g6"]
 [ext_resource type="PackedScene" uid="uid://d4cdie42840ym" path="res://escenas/mecanicas/caja.tscn" id="16_uryab"]
-[ext_resource type="Texture2D" uid="uid://bo0uo103dfld3" path="res://assets/mecanicas/caja_madera.png" id="17_jy50t"]
-[ext_resource type="Texture2D" uid="uid://c24fof5thyelr" path="res://assets/mecanicas/caja_nube.png" id="18_6tlmf"]
+[ext_resource type="Texture2D" uid="uid://bo0uo103dfld3" path="res://assets/mecanicas/cajas/caja_madera.png" id="17_jy50t"]
+[ext_resource type="Texture2D" uid="uid://c24fof5thyelr" path="res://assets/mecanicas/cajas/caja_nube.png" id="18_6tlmf"]
 [ext_resource type="PackedScene" uid="uid://ck0oyj2ljlx48" path="res://escenas/enemigo_centinela.tscn" id="18_jy50t"]
 [ext_resource type="SpriteFrames" uid="uid://de0owsbscs8hr" path="res://assets/animaciones/pelusa_mina.tres" id="19_o6pr1"]
 [ext_resource type="SpriteFrames" uid="uid://csvorfa72f34n" path="res://assets/animaciones/pelusa_rosa.tres" id="20_nqj7o"]
 [ext_resource type="PackedScene" uid="uid://bts43hhxga2bf" path="res://escenas/mecanicas/pincho.tscn" id="21_7e5wa"]
-[ext_resource type="Texture2D" uid="uid://vnmjpga8ak05" path="res://assets/mecanicas/plataforma_mina.png" id="22_5p12t"]
+[ext_resource type="Texture2D" uid="uid://vnmjpga8ak05" path="res://assets/mecanicas/plataformas/plataforma_mina.png" id="22_5p12t"]
 [ext_resource type="PackedScene" uid="uid://ch7pwchykljik" path="res://escenas/mecanicas/boton.tscn" id="23_tn0h0"]
 [ext_resource type="PackedScene" uid="uid://73h0e1fmrawe" path="res://escenas/mecanicas/pocion.tscn" id="25_81mgp"]
+[ext_resource type="AudioStream" uid="uid://gmrejm1s4ixh" path="res://assets/sonido/efectos/bajar_cadenas.wav" id="50_bajar_cadenas"]
+[ext_resource type="AudioStream" uid="uid://c2xyuw7mhwyc0" path="res://assets/sonido/efectos/bajar_plataforma.wav" id="50_bajar_plataforma"]
+[ext_resource type="AudioStream" uid="uid://bdfolqkxbgtvi" path="res://assets/sonido/efectos/subir_cadenas.wav" id="50_subir_cadenas"]
+[ext_resource type="AudioStream" uid="uid://ddqi2x32cx4j" path="res://assets/sonido/efectos/subir_plataforma.wav" id="50_subir_plataforma"]
+[ext_resource type="PackedScene" uid="uid://ilw8q5b3gccd" path="res://escenas/mecanicas/flecha.tscn" id="51_flecha"]
+[ext_resource type="AudioStream" uid="uid://dambhaxc5gr7x" path="res://assets/musica/nivel_3_1.ogg" id="musica"]
 
 [sub_resource type="Gradient" id="Gradient_grvqi"]
 offsets = PackedFloat32Array(0, 0.0021008404, 0.46218488, 1)
@@ -35,15 +41,6 @@ colors = PackedColorArray(0, 0, 0, 0.7176471, 0, 0, 0, 0.29901874, 0, 0, 0, 1, 0
 gradient = SubResource("Gradient_grvqi")
 height = 256
 fill_to = Vector2(0, 1)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
-size = Vector2(1440, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jouii"]
-size = Vector2(10, 360)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sexnx"]
-size = Vector2(10, 360)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tn0h0"]
 size = Vector2(76, 5)
@@ -79,6 +76,25 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(1284, 218), Vector2(1284, 530), Vector2(1284, 530), Vector2(1284, 218), Vector2(1284, 218)]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rama/SonidoPlataforma")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("50_bajar_plataforma")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("50_subir_plataforma")
+}],
+"times": PackedFloat32Array(0.025, 3.025)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6tlmf"]
 _data = {
@@ -86,10 +102,21 @@ _data = {
 &"subir_bajar": SubResource("Animation_tn0h0")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(1440, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jouii"]
+size = Vector2(10, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sexnx"]
+size = Vector2(10, 360)
+
 [node name="Node2D" type="Node2D" unique_id=886577951]
 script = ExtResource("1_qjb1c")
+musica = ExtResource("musica")
 siguiente = "uid://b301wqtdkoje2"
 limite_caida = 800.0
+distancia_sonido = 210.0
 
 [node name="Fondos" type="Node2D" parent="." unique_id=862806088]
 
@@ -164,10 +191,22 @@ offset_bottom = 390.0
 texture = SubResource("GradientTexture2D_61dl2")
 expand_mode = 1
 
+[node name="FlechaAgujero" parent="." unique_id=1965343806 instance=ExtResource("51_flecha")]
+z_index = 11
+position = Vector2(312, 344)
+
 [node name="Muro" type="TileMapLayer" parent="." unique_id=1800030592]
 scale = Vector2(0.5, 0.5)
 tile_map_data = PackedByteArray("AAAhABYAAwAEAAUAAAAhABUAAwADAAUAAAAhABQAAwACAAUAAAA=")
 tile_set = ExtResource("5_84m7x")
+
+[node name="SonidoSubir" type="AudioStreamPlayer" parent="Muro" unique_id=1638714298]
+stream = ExtResource("50_subir_cadenas")
+volume_db = -17.0
+
+[node name="SonidoBajar" type="AudioStreamPlayer" parent="Muro" unique_id=1638714299]
+stream = ExtResource("50_bajar_cadenas")
+volume_db = -18.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1529786858]
 scale = Vector2(0.5, 0.5)
@@ -224,28 +263,51 @@ position = Vector2(1222, 523)
 cadenas = NodePath("../nada")
 subida = 1.0
 
+[node name="Rama" type="AnimatableBody2D" parent="." unique_id=1471566584]
+position = Vector2(1284, 218)
+
+[node name="SonidoPlataforma" type="AudioStreamPlayer2D" parent="Rama" unique_id=1638714300]
+volume_db = -20.0
+max_distance = 550.0
+panning_strength = 0.45
+
+[node name="Sprite2D" type="Sprite2D" parent="Rama" unique_id=1853685214]
+texture_filter = 1
+position = Vector2(0, 4.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("22_5p12t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rama" unique_id=865160323]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_tn0h0")
+one_way_collision = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Rama" unique_id=1637837457]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_6tlmf")
+
+[node name="Meta" parent="." unique_id=601953547 instance=ExtResource("16_7k3g6")]
+position = Vector2(1384, 193)
+
 [node name="laia" parent="." unique_id=1882728851 instance=ExtResource("4_p57q2")]
-position = Vector2(57, 311)
+position = Vector2(57, 313)
 ropa = ExtResource("7_p57q2")
 altura_subsuelo = 340.0
 
 [node name="Camera2D" parent="laia" index="3" unique_id=512137502]
-position = Vector2(0, -131)
+position = Vector2(0, -133)
 limit_right = 1440
 limit_bottom = 600
 
 [node name="enara" parent="." unique_id=1322479456 instance=ExtResource("5_3p3em")]
-position = Vector2(117, 311)
+position = Vector2(117, 313)
 ropa = ExtResource("9_3p3em")
 altura_subsuelo = 340.0
 
 [node name="Camera2D" parent="enara" index="3" unique_id=1765175028]
-position = Vector2(0, -131)
+position = Vector2(0, -133)
 limit_right = 1440
 limit_bottom = 600
-
-[node name="Meta" parent="." unique_id=601953547 instance=ExtResource("16_7k3g6")]
-position = Vector2(1384, 193)
 
 [node name="suelo" type="StaticBody2D" parent="." unique_id=177796030]
 visible = false
@@ -355,24 +417,6 @@ rotation = 4.712389
 
 [node name="Pincho4" parent="." unique_id=830312015 instance=ExtResource("21_7e5wa")]
 position = Vector2(635, 349)
-
-[node name="Rama" type="AnimatableBody2D" parent="." unique_id=1471566584]
-position = Vector2(1284, 218)
-
-[node name="Sprite2D" type="Sprite2D" parent="Rama" unique_id=1853685214]
-texture_filter = 1
-position = Vector2(0, 4.5)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("22_5p12t")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rama" unique_id=865160323]
-position = Vector2(0, 3.5)
-shape = SubResource("RectangleShape2D_tn0h0")
-one_way_collision = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Rama" unique_id=1637837457]
-root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_6tlmf")
 
 [node name="nada" type="Node2D" parent="." unique_id=1976369404]
 position = Vector2(1222, 523)

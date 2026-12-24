@@ -1,8 +1,9 @@
 extends Area2D
 
 # Botón del suelo que sube unas cadenas o activa plataformas.
-# Rojo -> Solo lo aprieta Enara y se queda pulsado para siempre.
-# Verde -> Lo aprieta cualquiera de las dos o una caja y hay que mantelero pulsado.
+# Rojo -> Solo lo aprieta Enara y se queda pulsado para siempre. (Pensado, pero no diseñado)
+# Verde -> Lo aprieta cualquiera de las dos o una caja y hay que mantenerlo pulsado.
+# Encima tiene una flecha pequeña que se quita al pulsarlo (en el verde vuelve al soltarlo).
 
 @export var dibujo_pulsado: Texture2D   # Dibujo del botón ya apretado.
 @export var cadenas: Node2D             # Lo que sube al pulsar.
@@ -34,10 +35,12 @@ func puede_pulsar(cuerpo: Node2D) -> bool:
 
 ##LOGICA PULSAR##
 func al_pisar(cuerpo: Node2D) -> void:
+	## print("Toca el botón: ", cuerpo.name) -> Checkeo por si el botón se activa solo.
 	if pulsado or not puede_pulsar(cuerpo):
 		return
 	pulsado = true
 	$Sprite2D.texture = dibujo_pulsado
+	$Flecha.hide()   # Ya está pulsado, la flecha sobra.
 	mover_cadenas(y_cadenas - subida)
 
 ##LOGICA SOLTAR##
@@ -50,16 +53,36 @@ func al_quitar(cuerpo: Node2D) -> void:
 			return
 	pulsado = false
 	$Sprite2D.texture = dibujo_normal
-	# Si otro boton de las mismas cadenas sigue pisado no se bajan, antes se bajaban igual.
-	for otro_boton in get_tree().get_nodes_in_group("botones"):
-		if otro_boton != self and otro_boton.cadenas == cadenas and otro_boton.pulsado:
-			return
+	$Flecha.mostrar()   # Solo pasa en el verde: Al soltarlo vuelve a salir.
 	mover_cadenas(y_cadenas)
 
 ##LOGICA MOVER CADENAS##
-# Las cadenas van poco a poco a la altura que se le diga (en 1 segundo).
 func mover_cadenas(altura: float) -> void:
+	# Si otro botón ya mantiene la misma compuerta abierta, no repetimos el movimiento ni el sonido. ERROR 3.2.
+	for otro in get_tree().get_nodes_in_group("botones"):
+		if otro != self and otro.cadenas == cadenas:
+			if otro.pulsado:
+				return
+			if otro.mover != null:
+				otro.mover.kill()
 	if mover != null:
 		mover.kill()
+	if pulsado:
+		$SonidoBoton.play()   # Clic al pisar el botón.
+
+	# Si cambia de sentido a mitad del recorrido, se corta el sonido anterior.
+	var subir = cadenas.get_node_or_null("SonidoSubir")
+	var bajar = cadenas.get_node_or_null("SonidoBajar")
+	if subir:
+		subir.stop()
+	if bajar:
+		bajar.stop()
+	if is_equal_approx(altura, cadenas.position.y):
+		return
+	if altura < cadenas.position.y and subir:
+		subir.play()
+	elif altura > cadenas.position.y and bajar:
+		bajar.play()
+
 	mover = create_tween()
 	mover.tween_property(cadenas, "position:y", altura, 1.0)

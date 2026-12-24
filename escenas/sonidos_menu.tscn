@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bjno7gmuonlcs"]
+
+[ext_resource type="Script" uid="uid://q5w37ao0fvmv" path="res://scripts/sonidos_menu.gd" id="1_menu"]
+[ext_resource type="AudioStream" uid="uid://cb15o3pbw83r3" path="res://assets/sonido/efectos/menu_seleccion.wav" id="2_seleccion"]
+[ext_resource type="AudioStream" uid="uid://lsqvuv0ubpqx" path="res://assets/sonido/efectos/menu_confirmar.wav" id="3_confirmar"]
+
+[node name="SonidosMenu" type="Node"]
+process_mode = 3
+script = ExtResource("1_menu")
+
+[node name="Seleccion" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_seleccion")
+volume_db = -17.0
+
+[node name="Confirmar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_confirmar")
+volume_db = -15.0

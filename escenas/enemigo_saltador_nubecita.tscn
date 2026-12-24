@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://o4emfwq5kynu" path="res://scripts/enemigo_saltador.gd" id="1_nhtit"]
 [ext_resource type="Texture2D" uid="uid://b2r8mkstalp45" path="res://assets/tilesets/sombra_pies.png" id="2_lhh08"]
 [ext_resource type="SpriteFrames" uid="uid://byu0npb3q31jv" path="res://assets/animaciones/nubecita.tres" id="3_nhtit"]
+[ext_resource type="AudioStream" uid="uid://suy70rhy2plo" path="res://assets/sonido/efectos/enemigo_derrotado.wav" id="4_golpe"]
+[ext_resource type="AudioStream" uid="uid://rjmc718aqr8v" path="res://assets/sonido/efectos/rebote_saltador.wav" id="10_rebote_saltador"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
+size = Vector2(14, 18)
 
 [node name="EnemigoSaltador" type="Area2D" unique_id=279937684]
 collision_mask = 6
@@ -23,5 +26,16 @@ animation = &"reposo"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241481699]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="SonidoGolpe" type="AudioStreamPlayer" parent="." unique_id=1461930814]
+stream = ExtResource("4_golpe")
+
+[node name="SonidoRebote" type="AudioStreamPlayer2D" parent="." unique_id=1638714222]
+stream = ExtResource("10_rebote_saltador")
+volume_db = -18.0
+pitch_scale = 1.072
+max_distance = 360.0
+attenuation = 1.5
+panning_strength = 0.55
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

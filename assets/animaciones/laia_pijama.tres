@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://b6ujfjn7jn4sg" path="res://assets/personajes/laia/laia_pijama/quieta_ojos.png" id="16_q686a"]
 [ext_resource type="Texture2D" uid="uid://chirw86t5qc7f" path="res://assets/personajes/laia/laia_pijama/saltar_impulso.png" id="17_imh0b"]
 [ext_resource type="Texture2D" uid="uid://hs1q3n0akmge" path="res://assets/personajes/laia/laia_pijama/saltar_subir.png" id="18_7bbmx"]
+[ext_resource type="Texture2D" path="res://assets/personajes/laia/laia_pijama/golpe_1.png" id="90_golpe1"]
+[ext_resource type="Texture2D" path="res://assets/personajes/laia/laia_pijama/golpe_2.png" id="91_golpe2"]
 
 [resource]
 animations = [{
@@ -114,4 +116,15 @@ animations = [{
 "loop": 0,
 "name": &"saltar",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("90_golpe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_golpe2")
+}],
+"loop": 0,
+"name": &"herida",
+"speed": 6.0
 }]

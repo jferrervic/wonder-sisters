@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d03578lmir56a"]
+
+[ext_resource type="Script" uid="uid://cgrvcoken10f8" path="res://scripts/notas.gd" id="1_oa4u0"]
+[ext_resource type="Texture2D" uid="uid://dkuu1ovncq7f5" path="res://assets/items/nota.png" id="2_oa4u0"]
+[ext_resource type="AudioStream" uid="uid://bxwmgleg2f13p" path="res://assets/sonido/efectos/recoger_item.wav" id="3_item"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
+radius = 12.0
+
+[node name="notas" type="Area2D" unique_id=1481308472]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_oa4u0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2070663317]
+texture_filter = 1
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_oa4u0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719894406]
+shape = SubResource("CircleShape2D_1d5kb")
+
+[node name="SonidoItem" type="AudioStreamPlayer" parent="." unique_id=634819317]
+stream = ExtResource("3_item")
+volume_db = -16.0

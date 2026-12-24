@@ -2,43 +2,13 @@
 
 [ext_resource type="Script" uid="uid://drmn2wesmqyif" path="res://scripts/titulo.gd" id="1_me0vw"]
 [ext_resource type="Texture2D" uid="uid://cwlfxmkn0emdc" path="res://assets/portada/cielo.png" id="2_gd5we"]
-[ext_resource type="FontFile" uid="uid://cu74p4eqjhv2o" path="res://assets/fuentes/LuckiestGuy-Regular.ttf" id="3_st8ke"]
+[ext_resource type="Theme" uid="uid://da36obf66q52l" path="res://assets/portada/botones_menu.tres" id="3_botones"]
 [ext_resource type="Script" uid="uid://k8boq7try6qr" path="res://scripts/boton_escena.gd" id="5_1pig4"]
 [ext_resource type="Texture2D" uid="uid://chh40um375mv3" path="res://assets/portada/nubes.png" id="5_q4sfh"]
 [ext_resource type="Texture2D" uid="uid://cfsn4cgi25ftc" path="res://assets/portada/logo.png" id="7_80bxt"]
 [ext_resource type="Texture2D" uid="uid://x7lxqu17dfya" path="res://assets/portada/portada.png" id="8_oppsg"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3f0p"]
-content_margin_top = 10.0
-bg_color = Color(1, 0.95686275, 0.8392157, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-shadow_size = 1
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ifyi"]
-content_margin_top = 10.0
-bg_color = Color(1, 0.8392157, 0.3529412, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-shadow_size = 1
-shadow_offset = Vector2(0, 3)
+[ext_resource type="VideoStream" uid="uid://ccs7gt72snnx3" path="res://assets/video/demo.ogv" id="9_demo"]
+[ext_resource type="AudioStream" uid="uid://broe2w0ifxh2l" path="res://assets/musica/menu.ogg" id="musica"]
 
 [node name="Titulo" type="Control" unique_id=1261399856]
 layout_mode = 3
@@ -48,6 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_me0vw")
+musica = ExtResource("musica")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=741337911]
 layout_mode = 0
@@ -78,70 +49,29 @@ offset_left = 142.0
 offset_top = 143.0
 offset_right = 252.0
 offset_bottom = 291.0
+theme = ExtResource("3_botones")
 theme_override_constants/separation = 8
 
 [node name="BotonJugar" type="Button" parent="VBoxContainer" unique_id=645767230]
 custom_minimum_size = Vector2(110, 23)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_focus_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_pressed_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_hover_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_fonts/font = ExtResource("3_st8ke")
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_y3f0p")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/focus = SubResource("StyleBoxFlat_8ifyi")
 text = "JUGAR"
 
 [node name="BotonNiveles" type="Button" parent="VBoxContainer" unique_id=2053231969]
 custom_minimum_size = Vector2(110, 23)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_focus_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_pressed_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_hover_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_fonts/font = ExtResource("3_st8ke")
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_y3f0p")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/focus = SubResource("StyleBoxFlat_8ifyi")
-text = "NIVELES
-"
+text = "NIVELES"
 script = ExtResource("5_1pig4")
 escena = "uid://g4hdqts0cijw"
 
 [node name="BotonOpciones" type="Button" parent="VBoxContainer" unique_id=137502756]
 custom_minimum_size = Vector2(110, 23)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_focus_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_pressed_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_hover_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_fonts/font = ExtResource("3_st8ke")
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_y3f0p")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/focus = SubResource("StyleBoxFlat_8ifyi")
-text = "OPCIONES
-"
+text = "OPCIONES"
 
 [node name="BotonSalir" type="Button" parent="VBoxContainer" unique_id=179021127]
 custom_minimum_size = Vector2(110, 23)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_focus_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_pressed_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_colors/font_hover_color = Color(0.2901961, 0.17254902, 0.10980392, 1)
-theme_override_fonts/font = ExtResource("3_st8ke")
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_y3f0p")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8ifyi")
-theme_override_styles/focus = SubResource("StyleBoxFlat_8ifyi")
 text = "SALIR"
 
 [node name="logo" type="Sprite2D" parent="." unique_id=1499548832]
@@ -154,3 +84,20 @@ centered = false
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_oppsg")
 centered = false
+
+[node name="EsperaDemo" type="Timer" parent="." unique_id=1279356129]
+wait_time = 15.0
+one_shot = true
+autostart = true
+
+[node name="Demo" type="VideoStreamPlayer" parent="." unique_id=1456381725]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("9_demo")
+volume_db = -23.999996
+expand = true

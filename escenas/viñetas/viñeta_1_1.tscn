@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cjaqqr167bs26"]
 
 [ext_resource type="PackedScene" uid="uid://btiewtre7p12y" path="res://escenas/viñeta.tscn" id="1_6uxnp"]
+[ext_resource type="AudioStream" uid="uid://dxn06skdhn85o" path="res://assets/musica/nivel_1_1.ogg" id="musica"]
 
 [node name="viñeta" unique_id=2098455467 instance=ExtResource("1_6uxnp")]
+musica = ExtResource("musica")

@@ -2,6 +2,7 @@
 
 [ext_resource type="SpriteFrames" uid="uid://ducrnkguj2txh" path="res://assets/animaciones/borrador.tres" id="1_adwk4"]
 [ext_resource type="Script" uid="uid://cf0s1x1fgyter" path="res://scripts/borrador.gd" id="1_sg26n"]
+[ext_resource type="AudioStream" uid="uid://dd5tqxcw6qjvw" path="res://assets/sonido/efectos/rebote_borrador.wav" id="3_rebote"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(20, 14)
@@ -30,3 +31,7 @@ collision_mask = 7
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rebote" unique_id=16270627]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_em7hv")
+
+[node name="SonidoRebote" type="AudioStreamPlayer" parent="." unique_id=999345581]
+stream = ExtResource("3_rebote")
+volume_db = -17.0

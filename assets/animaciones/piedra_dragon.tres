@@ -1,0 +1,114 @@
+[gd_resource type="SpriteFrames" load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/mecanicas/piedramina/piedra_0.png" id="1_mina"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/piedramina/piedra_1.png" id="2_mina"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/piedramina/piedra_2.png" id="3_mina"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/piedramina/piedra_3.png" id="4_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_01.png" id="5_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_02.png" id="6_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_03.png" id="7_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_04.png" id="8_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_05.png" id="9_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_06.png" id="10_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_07.png" id="11_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_08.png" id="12_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_09.png" id="13_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_10.png" id="14_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_11.png" id="15_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_12.png" id="16_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_13.png" id="17_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_14.png" id="18_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_15.png" id="19_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_16.png" id="20_mina"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/dragon/explosion/explosion_17.png" id="21_mina"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mina")
+}],
+"loop": false,
+"name": &"intacta",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mina")
+}],
+"loop": false,
+"name": &"picazo_1",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_mina")
+}],
+"loop": false,
+"name": &"picazo_2",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_mina")
+}],
+"loop": false,
+"name": &"picazo_3",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_mina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_mina")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 16.0
+}]

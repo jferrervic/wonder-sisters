@@ -2,6 +2,8 @@
 
 [ext_resource type="SpriteFrames" uid="uid://dy8cmqbwc1d45" path="res://assets/animaciones/teletransporte.tres" id="1_dletm"]
 [ext_resource type="Script" uid="uid://btf77ksn1tpkj" path="res://scripts/teletransporte.gd" id="1_s5k7h"]
+[ext_resource type="AudioStream" uid="uid://cvc4cja4kwrbd" path="res://assets/sonido/efectos/teletransporte.wav" id="3_viaje"]
+[ext_resource type="PackedScene" uid="uid://ilw8q5b3gccd" path="res://escenas/mecanicas/flecha.tscn" id="4_flecha"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(26, 14)
@@ -29,3 +31,13 @@ shape = SubResource("RectangleShape2D_1d5kb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2113143853]
 position = Vector2(0, 20)
 shape = SubResource("RectangleShape2D_l0e6o")
+
+[node name="SonidoTeletransporte" type="AudioStreamPlayer" parent="." unique_id=1947187211]
+stream = ExtResource("3_viaje")
+volume_db = -17.0
+
+[node name="Flecha" parent="." unique_id=1498755400 instance=ExtResource("4_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, 0)
+scale = Vector2(0.6, 0.6)

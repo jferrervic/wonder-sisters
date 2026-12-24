@@ -14,6 +14,7 @@ func al_tocar(cuerpo: Node2D) -> void:
 	if cuerpo != nivel.laia and cuerpo != nivel.enara:
 		return
 	cuerpo.velocity.y = fuerza
+	$SonidoRebote.play()   # Sonido al rebotar en el borrador.
 	# Se para antes por si todavía estaba rebotando, así empieza otra vez desde el principio.
 	$AnimatedSprite2D.stop()
 	$AnimatedSprite2D.play("rebotar")

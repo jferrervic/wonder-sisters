@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bctx00qx2v5v4"]
+
+[ext_resource type="Script" uid="uid://d20g8d2g0jyiy" path="res://scripts/pico.gd" id="1_oho18"]
+[ext_resource type="Texture2D" uid="uid://bcl6ay547lyma" path="res://assets/items/pico.png" id="2_oho18"]
+[ext_resource type="AudioStream" uid="uid://bxwmgleg2f13p" path="res://assets/sonido/efectos/recoger_item.wav" id="3_item"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1d5kb"]
+radius = 12.0
+
+[node name="pico" type="Area2D" unique_id=1481308472]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_oho18")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2070663317]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_oho18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719894406]
+shape = SubResource("CircleShape2D_1d5kb")
+
+[node name="SonidoItem" type="AudioStreamPlayer" parent="." unique_id=1504823230]
+stream = ExtResource("3_item")
+volume_db = -16.0

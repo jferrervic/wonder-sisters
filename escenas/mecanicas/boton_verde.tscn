@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bi1e1xq0bhlfk"]
 
 [ext_resource type="Script" uid="uid://cef56e8js35s1" path="res://scripts/boton.gd" id="1_pwj4s"]
-[ext_resource type="Texture2D" uid="uid://kioknmjlpmoe" path="res://assets/mecanicas/verde_pulsado.png" id="2_7vrte"]
-[ext_resource type="Texture2D" uid="uid://3nkwh4wa4hcm" path="res://assets/mecanicas/verde_sin_pulsar.png" id="3_jef1o"]
+[ext_resource type="Texture2D" uid="uid://kioknmjlpmoe" path="res://assets/mecanicas/botones/verde_pulsado.png" id="2_7vrte"]
+[ext_resource type="Texture2D" uid="uid://3nkwh4wa4hcm" path="res://assets/mecanicas/botones/verde_sin_pulsar.png" id="3_jef1o"]
+[ext_resource type="AudioStream" uid="uid://d4my0c3txb7hu" path="res://assets/sonido/efectos/boton_suelo.wav" id="4_sonido"]
+[ext_resource type="PackedScene" uid="uid://ilw8q5b3gccd" path="res://escenas/mecanicas/flecha.tscn" id="5_flecha"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(20, 8)
@@ -21,3 +23,13 @@ texture = ExtResource("3_jef1o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=516546320]
 shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="SonidoBoton" type="AudioStreamPlayer" parent="." unique_id=1328019763]
+stream = ExtResource("4_sonido")
+volume_db = -17.0
+
+[node name="Flecha" parent="." unique_id=1498755400 instance=ExtResource("5_flecha")]
+visible = true
+z_index = 11
+position = Vector2(0, -10)
+scale = Vector2(0.6, 0.6)

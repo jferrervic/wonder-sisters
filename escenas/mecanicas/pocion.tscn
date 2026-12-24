@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://73h0e1fmrawe"]
 
 [ext_resource type="Script" uid="uid://dqq6y72akwffe" path="res://scripts/pocion.gd" id="1_4k2jb"]
-[ext_resource type="Texture2D" uid="uid://bly2osy8bensc" path="res://assets/mecanicas/pocion_corazon.png" id="1_7i1tn"]
+[ext_resource type="Texture2D" uid="uid://bly2osy8bensc" path="res://assets/mecanicas/pocion/pocion_corazon.png" id="1_7i1tn"]
+[ext_resource type="AudioStream" uid="uid://dgpchc4nebbg5" path="res://assets/sonido/efectos/pocion.wav" id="3_pocion"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1d5kb"]
 size = Vector2(18, 22)
@@ -16,3 +17,7 @@ texture = ExtResource("1_7i1tn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797720383]
 shape = SubResource("RectangleShape2D_1d5kb")
+
+[node name="SonidoPocion" type="AudioStreamPlayer" parent="." unique_id=361458932]
+stream = ExtResource("3_pocion")
+volume_db = -15.0

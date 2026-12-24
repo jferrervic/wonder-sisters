@@ -1,0 +1,68 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c5im2vnroa3hw"]
+
+[ext_resource type="Texture2D" uid="uid://pxmrg5cbwdr2" path="res://assets/personajes/madre/quieta_1.png" id="1_m"]
+[ext_resource type="Texture2D" uid="uid://dhvvo5lc2ti15" path="res://assets/personajes/madre/quieta_2.png" id="2_m"]
+[ext_resource type="Texture2D" uid="uid://dscdjbyea2a04" path="res://assets/personajes/madre/quieta_3.png" id="3_m"]
+[ext_resource type="Texture2D" uid="uid://dt7s2phmuw3pe" path="res://assets/personajes/madre/quieta_4.png" id="4_m"]
+[ext_resource type="Texture2D" uid="uid://ebxps5j7dvmw" path="res://assets/personajes/madre/quieta_5.png" id="5_m"]
+[ext_resource type="Texture2D" uid="uid://4bp8hai5afs6" path="res://assets/personajes/madre/quieta_6.png" id="6_m"]
+[ext_resource type="Texture2D" uid="uid://dqk575r8siotp" path="res://assets/personajes/madre/andar_1.png" id="7_m"]
+[ext_resource type="Texture2D" uid="uid://d0g6ihn3ccirn" path="res://assets/personajes/madre/andar_2.png" id="8_m"]
+[ext_resource type="Texture2D" uid="uid://bvbbe8e3str4g" path="res://assets/personajes/madre/andar_3.png" id="9_m"]
+[ext_resource type="Texture2D" uid="uid://dtalfw44tkcrm" path="res://assets/personajes/madre/andar_4.png" id="10_m"]
+[ext_resource type="Texture2D" uid="uid://b0mvyjsvh73ru" path="res://assets/personajes/madre/celebrar_1.png" id="11_m"]
+[ext_resource type="Texture2D" uid="uid://cluma4x4f888x" path="res://assets/personajes/madre/celebrar_2.png" id="12_m"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_m")
+}],
+"loop": 1,
+"name": &"andar",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_m")
+}],
+"loop": 1,
+"name": &"celebrar",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_m")
+}],
+"loop": 1,
+"name": &"quieta",
+"speed": 6.0
+}]

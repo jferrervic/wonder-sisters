@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bdscgavxn1gx8"]
 
 [ext_resource type="Script" uid="uid://b2o76s4p654gt" path="res://scripts/baba.gd" id="1_hxye6"]
+[ext_resource type="AudioStream" uid="uid://7cuk3aax60pt" path="res://assets/sonido/efectos/baba.wav" id="50_baba"]
 
 [node name="Baba" type="Area2D" unique_id=1674209812]
 collision_layer = 0
@@ -8,3 +9,7 @@ collision_mask = 7
 script = ExtResource("1_hxye6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=587890442]
+
+[node name="SonidoBaba" type="AudioStreamPlayer" parent="." unique_id=1638713841]
+stream = ExtResource("50_baba")
+volume_db = -18.0

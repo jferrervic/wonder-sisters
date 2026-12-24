@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dfoe7y6iicpau"]
+
+[ext_resource type="Script" uid="uid://dny73urp5yxpr" path="res://scripts/enemigo_pelusa_roja.gd" id="1_roja"]
+[ext_resource type="SpriteFrames" path="res://assets/animaciones/pelusa_roja.tres" id="2_pelusa"]
+[ext_resource type="Texture2D" uid="uid://b2r8mkstalp45" path="res://assets/tilesets/sombra_pies.png" id="3_sombra"]
+[ext_resource type="AudioStream" uid="uid://suy70rhy2plo" path="res://assets/sonido/efectos/enemigo_derrotado.wav" id="4_golpe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roja"]
+size = Vector2(16, 21)
+
+[node name="EnemigoPelusaRoja" type="Area2D" unique_id=943144130]
+collision_mask = 6
+script = ExtResource("1_roja")
+velocidad = 41.0
+
+[node name="sombra" type="Sprite2D" parent="." unique_id=1010859085]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("3_sombra")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1274639243]
+position = Vector2(0, -14.26)
+scale = Vector2(0.23, 0.23)
+sprite_frames = ExtResource("2_pelusa")
+animation = &"andar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=445674363]
+position = Vector2(0, -10.5)
+shape = SubResource("RectangleShape2D_roja")
+
+[node name="SonidoGolpe" type="AudioStreamPlayer" parent="." unique_id=1461930812]
+stream = ExtResource("4_golpe")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

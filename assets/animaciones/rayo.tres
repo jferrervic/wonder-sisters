@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_aviso.png" id="f_01"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_aviso_2.png" id="f_02"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo.png" id="f_03"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_2.png" id="f_04"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_3.png" id="f_05"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_4.png" id="f_06"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_5.png" id="f_07"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_6.png" id="f_08"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_fin_1.png" id="f_09"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_fin_2.png" id="f_10"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_fin_3.png" id="f_11"]
+[ext_resource type="Texture2D" path="res://assets/mecanicas/rayo/rayo_fin_4.png" id="f_12"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("f_01")},
+{"duration": 1.0, "texture": ExtResource("f_02")}],
+"loop": 1,
+"name": &"aviso",
+"speed": 4.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f_03")},
+{"duration": 1.0, "texture": ExtResource("f_04")},
+{"duration": 1.0, "texture": ExtResource("f_05")},
+{"duration": 1.0, "texture": ExtResource("f_06")},
+{"duration": 1.0, "texture": ExtResource("f_07")},
+{"duration": 1.0, "texture": ExtResource("f_08")}],
+"loop": 1,
+"name": &"descarga",
+"speed": 15.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f_09")},
+{"duration": 1.0, "texture": ExtResource("f_10")},
+{"duration": 1.0, "texture": ExtResource("f_11")},
+{"duration": 1.0, "texture": ExtResource("f_12")}],
+"loop": 0,
+"name": &"disipar",
+"speed": 20.0
+}]
